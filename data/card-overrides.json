@@ -1,0 +1,16 @@
+{
+  "_note": "Bổ sung loại thẻ (type) và domain cho thẻ mà dữ liệu Riot để trống. Chỉ điền vào ô trống: khi Riot có dữ liệu thì dữ liệu Riot được dùng.",
+  "RAD-006": { "type": "Spell", "domain": "Fury" },
+  "RAD-009": { "type": "Unit", "domain": "Fury" },
+  "RAD-022": { "type": "Gear", "domain": "Fury" },
+  "RAD-026": { "type": "Unit", "domain": "Calm" },
+  "RAD-034": { "type": "Spell", "domain": "Calm" },
+  "RAD-041": { "type": "Spell", "domain": "Calm" },
+  "RAD-047": { "type": "Spell", "domain": "Mind" },
+  "RAD-049": { "type": "Unit", "domain": "Mind" },
+  "RAD-104": { "type": "Unit", "domain": "Chaos" },
+  "RAD-121": { "type": "Spell", "domain": "Order" },
+  "RAD-123": { "type": "Gear", "domain": "Order" },
+  "RAD-127": { "type": "Spell", "domain": "Order" },
+  "RAD-134": { "type": "Spell", "domain": "Order" }
+}

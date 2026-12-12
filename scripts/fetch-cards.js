@@ -17,6 +17,7 @@ const { dedupeCards } = require('./dedupe-cards');
 const GALLERY_URL = 'https://playriftbound.com/en-us/card-gallery/';
 const DATA_DIR = path.join(__dirname, '..', 'data');
 const OUTPUT_PATH = path.join(DATA_DIR, 'cards.json');
+const OVERRIDES_PATH = path.join(DATA_DIR, 'card-overrides.json');
 
 // ============================================
 // TẢI TRANG
@@ -161,6 +162,20 @@ function isExcluded(card) {
     return false;
 }
 
+// Điền các ô Riot để trống (type, domain...) bằng data/card-overrides.json.
+// Chỉ điền ô trống, nên khi Riot bổ sung dữ liệu thì dữ liệu Riot được dùng.
+function applyOverrides(cards, overrides) {
+    let filled = 0;
+    cards.forEach(card => {
+        const o = overrides[card.id];
+        if (!o) return;
+        Object.entries(o).forEach(([key, value]) => {
+            if (!card[key]) { card[key] = value; filled++; }
+        });
+    });
+    return filled;
+}
+
 function readJson(file, fallback) {
     return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback;
 }
@@ -188,6 +203,9 @@ async function main(htmlFile) {
 
     const { cards, renamed } = dedupeCards(kept);
     if (renamed) console.log(`   Đổi ${renamed} ID trùng`);
+
+    const filled = applyOverrides(cards, readJson(OVERRIDES_PATH, {}));
+    if (filled) console.log(`   Điền ${filled} ô trống từ card-overrides.json`);
 
     // Không ghi đè nếu số thẻ giảm mạnh (trang lỗi hoặc đổi cấu trúc)
     const old = readJson(OUTPUT_PATH, []);
@@ -217,7 +235,7 @@ async function main(htmlFile) {
         .forEach(([set, count]) => console.log(`   ${set}: ${count}`));
 }
 
-module.exports = { extractNextData, findGalleryCards, normalizeCard, parsePublicCode, isExcluded };
+module.exports = { extractNextData, findGalleryCards, normalizeCard, parsePublicCode, isExcluded, applyOverrides };
 
 if (require.main === module) {
     main(process.argv[2]).catch(err => {
