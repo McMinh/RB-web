@@ -13,6 +13,7 @@ https://mcminh.github.io/RB-web/
 - 📥 Import từ CSV (Excel)
 - 📤 Export ra JSON/CSV
 - 📊 Thống kê theo domain, rarity, type
+- 🚫 Tag **Banned** cho thẻ đang bị cấm theo ban list chính thức (mọi bản in của thẻ đó), tự cập nhật mỗi tuần
 - 🗂️ Deck builder: lưu nhiều deck, kiểm tra luật xây deck, đánh dấu thẻ còn thiếu, nhập/xuất danh sách dạng text
 - 💾 Lưu trữ cục bộ (LocalStorage)
 
@@ -37,6 +38,16 @@ Dữ liệu thẻ (`data/cards.json`) lấy từ [thư viện thẻ chính thứ
 - **Chạy trên máy:** `node scripts/fetch-cards.js`
 
 Script sẽ dừng và không ghi đè file nếu tải lỗi hoặc số thẻ giảm bất thường.
+
+## 🚫 Ban list
+
+`data/banned.json` lấy từ bảng ban list trên [Rules Hub chính thức của Riot](https://playriftbound.com/en-us/rules-hub/) (Standard và 2v2). Thẻ bị cấm hiện tag **Banned** (đỏ); thẻ chỉ cấm ở 2v2 hiện **Banned 2v2** (viền đỏ). Deck builder báo lỗi khi deck có thẻ bị cấm.
+
+- **Tự động:** cùng workflow `Cập nhật dữ liệu thẻ` ở trên (mỗi thứ Hai), PR sẽ có thay đổi trong `data/banned.json`.
+- **Chạy trên máy:** `node scripts/fetch-banlist.js`
+- **Sửa tay:** thêm/bớt tên trong `names` của `data/banned.json`, rồi chạy `node scripts/fetch-banlist.js --offline` để điền lại `ids`.
+
+Ban áp dụng theo tên thẻ, nên script đánh dấu mọi bản in (Alternate Art, Overnumbered, Signature).
 
 ## 🏷️ ID thẻ
 

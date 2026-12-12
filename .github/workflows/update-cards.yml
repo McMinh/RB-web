@@ -1,5 +1,6 @@
 # Tự động tải lại dữ liệu thẻ từ thư viện thẻ chính thức của Riot mỗi tuần
-# (https://playriftbound.com/en-us/card-gallery/).
+# (https://playriftbound.com/en-us/card-gallery/), và ban list từ Rules Hub
+# (https://playriftbound.com/en-us/rules-hub/).
 # Khi có thay đổi (vd: Riot thêm set mới), workflow mở một
 # pull request "Cập nhật dữ liệu thẻ" để bạn xem rồi merge.
 # Cần bật: Settings → Actions → General → Workflow permissions →
@@ -39,21 +40,27 @@ jobs:
       - name: Tải dữ liệu thẻ từ thư viện chính thức
         run: node scripts/fetch-cards.js
 
+      # Nếu đọc ban list lỗi, vẫn mở PR dữ liệu thẻ; lỗi hiện ở tab Actions
+      - name: Tải ban list từ Rules Hub chính thức
+        continue-on-error: true
+        run: node scripts/fetch-banlist.js
+
       - name: Mở hoặc cập nhật pull request nếu dữ liệu thay đổi
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: auto/update-cards
         run: |
-          if git diff --quiet -- data/cards.json; then
+          if git diff --quiet -- data/cards.json data/banned.json; then
             echo "Không có thay đổi."
             exit 0
           fi
           count=$(node -e "console.log(require('./data/cards.json').length)")
-          title="Cập nhật dữ liệu thẻ từ thư viện chính thức ($count thẻ)"
+          banned=$(node -e "console.log(require('./data/banned.json').standard.names.length)")
+          title="Cập nhật dữ liệu thẻ từ nguồn chính thức ($count thẻ, $banned thẻ bị cấm)"
           git config user.name "github-actions[bot]"
           git config user.email "41898499+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
-          git add data/cards.json
+          git add data/cards.json data/banned.json
           git commit -m "$title"
           # Nhánh này chỉ do workflow dùng, nên ghi đè mỗi lần chạy là an toàn
           git push --force origin "$BRANCH"
@@ -65,5 +72,5 @@ jobs:
           else
             gh pr create --head "$BRANCH" --base "${{ github.event.repository.default_branch }}" \
               --title "$title" \
-              --body "Tự động tạo bởi workflow **Cập nhật dữ liệu thẻ**. Xem thay đổi trong \`data/cards.json\` rồi merge để cập nhật trang."
+              --body "Tự động tạo bởi workflow **Cập nhật dữ liệu thẻ**. Xem thay đổi trong \`data/cards.json\` và \`data/banned.json\` (ban list) rồi merge để cập nhật trang."
           fi

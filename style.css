@@ -564,6 +564,10 @@ input[type="file"].field {
 .tag.rarity-Epic { background: #ff8a2a33; color: #ffa45c; }
 .tag.rarity-Showcase { background: #ffd65c33; color: #ffe07a; }
 
+/* Thẻ bị cấm (ban list chính thức): đỏ đặc cho dễ thấy; chỉ cấm ở 2v2 thì viền đỏ */
+.tag.tag-banned { background: #e5383b; color: #fff; font-weight: 700; letter-spacing: 0.02em; }
+.tag.tag-banned-2v2 { background: transparent; color: #ff6b6e; box-shadow: inset 0 0 0 1px #ff6b6e; font-weight: 700; }
+
 /* Nút +/− : cao 40px, đủ to để bấm bằng ngón tay */
 .card-actions {
     display: flex;
