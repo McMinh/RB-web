@@ -1267,8 +1267,10 @@ code {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     position: sticky;
-    top: 0;
+    top: var(--deck-seg-top, 0px);       /* ngay dưới header (deck.js tính) */
     z-index: 20;
+    background: var(--bg-2);
+    box-shadow: 0 0 0 14px var(--bg);    /* che danh sách cuộn phía sau */
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
 }
@@ -1291,6 +1293,17 @@ code {
 .deck-layout[data-pane="deck"] .deck-pane-add,
 .deck-layout[data-pane="add"] .deck-pane-list {
     display: none;
+}
+
+/* Ô tìm thẻ đứng yên, danh sách thẻ cuộn bên dưới */
+.deck-search-bar {
+    position: sticky;
+    top: var(--deck-search-top, 58px);   /* ngay dưới 2 nút "Deck | Thêm thẻ" (deck.js tính) */
+    z-index: 15;
+    margin: -12px -14px 8px;             /* sát 2 nút, không để lộ danh sách ở khe giữa */
+    padding: 12px 14px 10px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
 }
 
 .deck-checks {
@@ -1632,6 +1645,12 @@ code {
         max-height: calc(100vh - 96px);
         overflow-y: auto;
         padding-right: 4px;
+    }
+
+    .deck-search-bar {
+        top: 0;
+        margin: 0 0 8px;
+        padding: 0 0 10px;
     }
 
     .deck-toast {
