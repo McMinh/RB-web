@@ -109,6 +109,8 @@ function initDecks() {
     });
     loadDecks();
     setupDeckEvents();
+    updateStickyOffsets();
+    window.addEventListener('resize', updateStickyOffsets);
     renderDeck();
 }
 
@@ -216,8 +218,6 @@ function setupDeckEvents() {
     const newSearch = () => { deckSearchLimit = DECK_PAGE; renderDeckSearch(); };
     $('deck-search').addEventListener('input', newSearch);
     $('deck-filter-type').addEventListener('change', newSearch);
-    $('deck-only-legal').addEventListener('change', newSearch);
-    $('deck-only-owned').addEventListener('change', newSearch);
     $('deck-load-more').addEventListener('click', () => {
         deckSearchLimit += DECK_PAGE;
         renderDeckSearch();
@@ -232,10 +232,23 @@ function setupDeckEvents() {
     });
 }
 
+// Trên điện thoại header dính trên cùng: đặt 2 nút "Deck | Thêm thẻ" ngay dưới header,
+// và ô tìm thẻ ngay dưới 2 nút đó.
+function updateStickyOffsets() {
+    const header = document.querySelector('.app-header');
+    const seg = document.querySelector('.deck-seg');
+    const root = document.documentElement.style;
+    const headerSticky = header && getComputedStyle(header).position === 'sticky';
+    const h = headerSticky ? header.offsetHeight : 0;
+    root.setProperty('--deck-seg-top', h + 'px');
+    root.setProperty('--deck-search-top', (h + (seg?.offsetHeight || 0)) + 'px');
+}
+
 function showDeckPane(pane) {
     document.querySelectorAll('.deck-seg-btn').forEach(b =>
         b.classList.toggle('active', b.dataset.pane === pane));
     document.getElementById('deck-layout').dataset.pane = pane;
+    updateStickyOffsets();
 }
 
 // ---------- Thêm / bớt thẻ ----------
@@ -683,8 +696,6 @@ function renderDeckSearch() {
     const champTag = legendChampionTag(legend);
     const q = document.getElementById('deck-search').value.trim().toLowerCase();
     let type = document.getElementById('deck-filter-type').value;
-    const onlyLegal = document.getElementById('deck-only-legal').checked;
-    const onlyOwned = document.getElementById('deck-only-owned').checked;
     const owned = ownedByName();
 
     // Chưa có Legend và chưa chọn loại: gợi ý chọn Legend trước
@@ -698,8 +709,8 @@ function renderDeckSearch() {
         if (type === 'Champion') { if (!isChampionUnit(c)) return false; }
         else if (type && c.type !== type) return false;
         if (q && !c.name.toLowerCase().includes(q) && !c.id.toLowerCase().includes(q)) return false;
-        if (onlyOwned && !owned[baseName(c)]) return false;
-        if (onlyLegal && legend && c.type !== 'Legend') {
+        // Luôn chỉ hiện thẻ hợp domain của Legend (khi đã chọn Legend)
+        if (legend && c.type !== 'Legend') {
             if (cardDomains(c).some(d => !doms.includes(d))) return false;
             if (c.supertype === 'Signature' && champTag && !(c.tags || []).includes(champTag)) return false;
         }

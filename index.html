@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#12101f">
     <title>Riftbound Collection Manager</title>
     <!-- Đổi số ?v= mỗi khi sửa style.css hoặc app.js, để trình duyệt tải bản mới thay vì dùng bản cũ đã lưu -->
-    <link rel="stylesheet" href="style.css?v=13">
+    <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
     <header class="app-header">
@@ -128,7 +128,7 @@
                 </div>
 
                 <div class="deck-pane deck-pane-add">
-                    <div class="toolbar">
+                    <div class="toolbar deck-search-bar">
                         <input type="search" id="deck-search" class="field field-search" placeholder="Tìm thẻ để thêm vào deck..." autocomplete="off">
                         <div class="toolbar-row">
                             <select id="deck-filter-type" class="field" aria-label="Loại thẻ">
@@ -141,8 +141,6 @@
                                 <option value="Battlefield">Battlefield</option>
                             </select>
                         </div>
-                        <label class="check"><input type="checkbox" id="deck-only-legal" checked> Chỉ thẻ hợp domain của Legend</label>
-                        <label class="check"><input type="checkbox" id="deck-only-owned"> Chỉ thẻ đang có</label>
                     </div>
                     <p class="result-count"><span id="deck-search-hint"></span> <span id="deck-search-count"></span></p>
                     <div id="deck-search-results" class="deck-rows"></div>
@@ -211,7 +209,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=13"></script>
-    <script src="deck.js?v=13"></script>
+    <script src="app.js?v=14"></script>
+    <script src="deck.js?v=14"></script>
 </body>
 </html>
