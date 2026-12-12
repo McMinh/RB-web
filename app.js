@@ -11,6 +11,10 @@ let cardDatabase = [];  // Toàn bộ database thẻ
 let cardMap = {};       // id -> card object
 let idMigration = {};   // ID cũ -> ID mới (mã in trên thẻ)
 let cardIdLower = {};   // id viết thường -> id, để nhập không phân biệt hoa/thường
+// Ban list (data/banned.json, lấy từ Rules Hub của Riot): ID của mọi bản in bị cấm
+let bannedIds = new Set();      // cấm ở Standard (và cả 2v2)
+let banned2v2Ids = new Set();   // chỉ cấm ở 2v2
+let bannedUpdated = '';
 
 // Phiên bản quy tắc ID. Tăng số này khi đổi ID thẻ, để bộ sưu tập đã lưu
 // được chuyển sang ID mới đúng một lần.
@@ -23,6 +27,7 @@ const ID_VERSION = 2;   // 2 = mã in trên thẻ (vd: UNL-116a, OGN-183-P)
 document.addEventListener('DOMContentLoaded', async () => {
     document.body.style.overflow = '';
     await loadCardDatabase();
+    await loadBanList();
     await loadIdMigration();
     migrateCollectionIds();
     removeExcludedCards();
@@ -56,6 +61,30 @@ async function loadCardDatabase() {
         cardDatabase = [];
         cardMap = {};
     }
+}
+
+// ============================================
+// BAN LIST
+// ============================================
+async function loadBanList() {
+    try {
+        const res = await fetch('data/banned.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error('Không tải được data/banned.json');
+        const data = await res.json();
+        bannedIds = new Set(data.standard?.ids || []);
+        banned2v2Ids = new Set((data['2v2']?.ids || []).filter(id => !bannedIds.has(id)));
+        bannedUpdated = data.updated || '';
+    } catch (err) {
+        console.warn('Không tải được ban list:', err);
+    }
+}
+
+// Tag "Banned" (Standard + 2v2) hoặc "Banned 2v2" (chỉ cấm ở 2v2)
+function banTagHTML(id) {
+    const when = bannedUpdated ? ` (cập nhật ${bannedUpdated})` : '';
+    if (bannedIds.has(id)) return `<span class="tag tag-banned" title="Bị cấm ở Standard và 2v2${when}">Banned</span>`;
+    if (banned2v2Ids.has(id)) return `<span class="tag tag-banned-2v2" title="Chỉ bị cấm ở 2v2${when}">Banned 2v2</span>`;
+    return '';
 }
 
 // ============================================
@@ -320,8 +349,10 @@ function cardHTML(card, id, reg, foil) {
     const type = card?.type || '';
     const image = card?.image || '';
 
-    // Tags
+    // Tags (Banned đứng đầu cho dễ thấy)
     const tags = [];
+    const ban = banTagHTML(id);
+    if (ban) tags.push(ban);
     if (domain) {
         domain.split('/').forEach(d => {
             if (d) tags.push(`<span class="tag domain-${d}">${d}</span>`);
@@ -871,6 +902,8 @@ function openImageModal(cardId) {
 
     // Tags
     const tags = [];
+    const ban = banTagHTML(card.id);
+    if (ban) tags.push(ban);
     if (card.domain) {
         card.domain.split('/').forEach(d => {
             if (d) tags.push(`<span class="tag domain-${d}">${d}</span>`);

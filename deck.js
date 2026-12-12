@@ -491,7 +491,14 @@ function validateDeck(deck) {
         out.push({ level: 'ok', text: `Đủ ${BATTLEFIELD_COUNT} Battlefield.` });
     }
 
-    out.push({ level: 'warn', text: 'Chưa kiểm tra danh sách thẻ bị cấm (ban list).' });
+    // Ban list (data/banned.json, theo Rules Hub của Riot)
+    const allIds = [deck.legend, deck.champion, ...Object.keys(deck.main), ...deck.battlefields].filter(Boolean);
+    const bannedNames = ids => [...new Set(ids.map(id => baseName(cardMap[id]) || id))];
+    const banned = bannedNames(allIds.filter(id => bannedIds.has(id)));
+    const banned2v2 = bannedNames(allIds.filter(id => banned2v2Ids.has(id)));
+    if (banned.length) out.push({ level: 'error', text: `Thẻ bị cấm: ${banned.join(', ')}.` });
+    if (banned2v2.length) out.push({ level: 'warn', text: `Chỉ bị cấm ở 2v2: ${banned2v2.join(', ')}.` });
+    if (!banned.length && !banned2v2.length) out.push({ level: 'ok', text: `Không có thẻ bị cấm${bannedUpdated ? ` (ban list ${bannedUpdated})` : ''}.` });
     return out;
 }
 
@@ -543,7 +550,7 @@ function thumbHTML(card) {
 }
 
 function domainTags(card) {
-    return (card?.domain || '').split('/').filter(Boolean)
+    return (card ? banTagHTML(card.id) : '') + (card?.domain || '').split('/').filter(Boolean)
         .map(d => `<span class="tag domain-${escapeHTML(d)}">${escapeHTML(d)}</span>`).join('');
 }
 
@@ -560,7 +567,7 @@ function deckRowHTML(card, id, qty, owned, need, controls) {
             ${thumbHTML(card)}
             <div class="deck-row-info">
                 <div class="deck-row-name">${qty > 1 ? `<span class="deck-row-qty">${qty}×</span> ` : ''}${escapeHTML(card?.name || id)}</div>
-                <div class="deck-row-meta"><span class="card-id">${escapeHTML(id)}</span>${card?.energy != null ? `<span class="deck-cost">${card.energy}⚡</span>` : ''}${ownedHTML}</div>
+                <div class="deck-row-meta"><span class="card-id">${escapeHTML(id)}</span>${banTagHTML(id)}${card?.energy != null ? `<span class="deck-cost">${card.energy}⚡</span>` : ''}${ownedHTML}</div>
             </div>
             <div class="deck-row-actions">${controls}</div>
         </div>`;
