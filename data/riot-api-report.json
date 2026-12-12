@@ -1,25 +1,25 @@
 {
-  "checkedAt": "2026-12-12T19:09:06.372Z",
+  "checkedAt": "2026-12-12T19:10:46.317Z",
   "attempts": [
     {
       "region": "americas",
-      "status": 401,
-      "body": "{\"status\":{\"message\":\"Unknown apikey\",\"status_code\":401}}"
+      "status": 403,
+      "body": "{\"status\":{\"message\":\"Forbidden\",\"status_code\":403}}"
     },
     {
       "region": "europe",
-      "status": 401,
-      "body": "{\"status\":{\"message\":\"Unknown apikey\",\"status_code\":401}}"
+      "status": 403,
+      "body": "{\"status\":{\"message\":\"Forbidden\",\"status_code\":403}}"
     },
     {
       "region": "asia",
-      "status": 401,
-      "body": "{\"status\":{\"message\":\"Unknown apikey\",\"status_code\":401}}"
+      "status": 403,
+      "body": "{\"status\":{\"message\":\"Forbidden\",\"status_code\":403}}"
     }
   ],
   "keyShape": {
     "startsWithRGAPI": true,
     "length": 42
   },
-  "controlLolStatus": 401
+  "controlLolStatus": 200
 }
