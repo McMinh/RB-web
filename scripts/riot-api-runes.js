@@ -22,6 +22,15 @@ async function main() {
     // Chỉ ghi dạng khóa (không ghi khóa) để dò lỗi
     report.keyShape = { startsWithRGAPI: KEY.startsWith('RGAPI-'), length: KEY.length };
 
+    // Gọi thử một API LoL đơn giản: khóa phát triển luôn dùng được ở đây.
+    // Nếu cái này OK mà Riftbound lỗi thì khóa không có quyền Riftbound.
+    try {
+        const ctl = await fetch('https://na1.api.riotgames.com/lol/status/v4/platform-data', { headers: { 'X-Riot-Token': KEY } });
+        report.controlLolStatus = ctl.status;
+    } catch (err) {
+        report.controlLolStatus = String(err.message || err);
+    }
+
     let data = null;
     for (const region of REGIONS) {
         const url = `https://${region}.api.riotgames.com/riftbound/content/v1/contents?locale=en`;
