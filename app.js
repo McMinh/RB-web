@@ -5,6 +5,8 @@
 const STORAGE_KEY = 'riftbound_collection';            // id -> số lượng bản thường
 const FOIL_KEY = 'riftbound_collection_foil';           // id -> số lượng bản foil (chỉ Common/Uncommon)
 const FOIL_RARITIES = ['Common', 'Uncommon'];
+// Set không có bản foil (theo mã đầu ID). Thêm mã vào đây nếu có set khác như vậy.
+const NO_FOIL_SETS = ['OGS'];   // OGS = Proving Grounds
 let cardDatabase = [];  // Toàn bộ database thẻ
 let cardMap = {};       // id -> card object
 let idMigration = {};   // ID cũ -> ID mới (mã in trên thẻ)
@@ -24,6 +26,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadIdMigration();
     migrateCollectionIds();
     removeTokenCards();
+    moveInvalidFoil();
     setupTabs();
     setupEventListeners();
     populateFilters();
@@ -141,7 +144,23 @@ function saveFoil(foil) {
 
 // Chỉ thẻ Common và Uncommon có bản foil riêng (Rare trở lên vốn đã là foil)
 function canFoil(id) {
+    if (NO_FOIL_SETS.includes(id.split('-')[0])) return false;
     return FOIL_RARITIES.includes(cardMap[id]?.rarity);
+}
+
+// Thẻ không có bản foil mà vẫn có số foil đã lưu: chuyển sang bản thường
+function moveInvalidFoil() {
+    const foil = loadFoil();
+    const ids = Object.keys(foil).filter(id => cardMap[id] && !canFoil(id));
+    if (!ids.length) return;
+    const collection = loadCollection();
+    ids.forEach(id => {
+        collection[id] = (collection[id] || 0) + foil[id];
+        delete foil[id];
+    });
+    saveCollection(collection);
+    saveFoil(foil);
+    console.log(`Đã chuyển số foil sang bản thường cho: ${ids.join(', ')}`);
 }
 
 // Mọi thẻ đang có, gộp bản thường và foil: [{ id, reg, foil, qty, card }]
