@@ -2,6 +2,7 @@
 // các thẻ trong data/cards-supplement.json (vd: Rune Showcase VEN/UNL/SFD).
 // Ghi báo cáo vào data/riot-api-report.json và điền ảnh/họa sĩ vào file bổ sung
 // nếu tìm thấy. Không bao giờ in khóa API.
+// Chạy: tab Actions → "Thử API Riot (ảnh Rune Showcase)" → Run workflow.
 const fs = require('fs');
 const path = require('path');
 
