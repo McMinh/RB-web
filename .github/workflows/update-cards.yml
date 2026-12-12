@@ -1,5 +1,8 @@
 # Tự động tải lại dữ liệu thẻ từ Riftcodex mỗi tuần.
-# Khi Riftcodex thêm set mới (vd: Radiance), thẻ mới sẽ tự vào data/cards.json.
+# Khi có thay đổi (vd: Riftcodex thêm set Radiance), workflow mở một
+# pull request "Cập nhật dữ liệu thẻ" để bạn xem rồi merge.
+# Cần bật: Settings → Actions → General → Workflow permissions →
+#   "Allow GitHub Actions to create and approve pull requests".
 # Có thể chạy tay: tab Actions → "Cập nhật dữ liệu thẻ" → Run workflow.
 name: Cập nhật dữ liệu thẻ
 
@@ -10,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: update-cards
@@ -28,15 +32,31 @@ jobs:
       - name: Tải dữ liệu thẻ từ Riftcodex
         run: node scripts/fetch-cards.js
 
-      - name: Commit nếu dữ liệu thay đổi
+      - name: Mở hoặc cập nhật pull request nếu dữ liệu thay đổi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: auto/update-cards
         run: |
           if git diff --quiet -- data/cards.json; then
             echo "Không có thay đổi."
             exit 0
           fi
           count=$(node -e "console.log(require('./data/cards.json').length)")
+          title="Cập nhật dữ liệu thẻ từ Riftcodex ($count thẻ)"
           git config user.name "github-actions[bot]"
           git config user.email "41898499+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
           git add data/cards.json
-          git commit -m "Cập nhật dữ liệu thẻ từ Riftcodex ($count thẻ)"
-          git push
+          git commit -m "$title"
+          # Nhánh này chỉ do workflow dùng, nên ghi đè mỗi lần chạy là an toàn
+          git push --force origin "$BRANCH"
+
+          pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --title "$title"
+            echo "Đã cập nhật PR #$pr"
+          else
+            gh pr create --head "$BRANCH" --base "${{ github.event.repository.default_branch }}" \
+              --title "$title" \
+              --body "Tự động tạo bởi workflow **Cập nhật dữ liệu thẻ**. Xem thay đổi trong \`data/cards.json\` rồi merge để cập nhật trang."
+          fi
