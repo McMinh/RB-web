@@ -184,13 +184,6 @@ header h1 {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
-.card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 10px;
-}
-
 .card-name {
     font-size: 1.1em;
     font-weight: bold;
@@ -240,7 +233,7 @@ header h1 {
 .tag.rarity-Uncommon { background: #27ae6033; color: #2ecc71; }
 .tag.rarity-Rare { background: #3498db33; color: #3498db; }
 .tag.rarity-Epic { background: #9b59b633; color: #a29bfe; }
-.tag.rarity-Legendary { background: #f39c1233; color: #f39c12; }
+.tag.rarity-Showcase { background: #f39c1233; color: #f39c12; }
 
 .card-actions {
     display: flex;
@@ -400,28 +393,6 @@ code {
 }
 
 /* Loading state cho ảnh */
-.card-image img[data-src] {
-    opacity: 0;
-    transition: opacity 0.3s;
-}
-
-.card-image img.loaded {
-    opacity: 1;
-}
-
-.card-price {
-    position: absolute;
-    bottom: 8px;
-    right: 8px;
-    background: rgba(0, 0, 0, 0.75);
-    color: #f39c12;
-    padding: 4px 8px;
-    border-radius: 6px;
-    font-size: 0.85em;
-    font-weight: bold;
-    z-index: 2;
-}
-
 .tag.domain-Colorless { background: #95a5a633; color: #bdc3c7; }
 .tag.domain-Fury { background: #e67e2233; color: #fab1a0; }
 .tag.domain-Order { background: #3498db33; color: #74b9ff; }
@@ -430,7 +401,6 @@ code {
 .tag.domain-Calm { background: #16a08533; color: #81ecec; }
 .tag.domain-Chaos { background: #c0392b33; color: #ff6b6b; }
 
-.tag.rarity-Legend { background: #f39c1233; color: #f39c12; }
 
 /* ============================================
    MODAL XEM ẢNH LỚN
