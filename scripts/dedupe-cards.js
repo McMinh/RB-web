@@ -1,0 +1,90 @@
+// scripts/dedupe-cards.js
+// Đảm bảo mỗi thẻ trong data/cards.json có một ID duy nhất.
+//
+// Dùng trong fetch-cards.js, hoặc chạy riêng để sửa file hiện có:
+//   node scripts/dedupe-cards.js
+
+const fs = require('fs');
+const path = require('path');
+
+const CARDS_PATH = path.join(__dirname, '..', 'data', 'cards.json');
+
+// Bỏ dấu * ở cuối ID (dấu hiệu Signature)
+function baseOf(id) {
+    return id.replace(/\*$/, '');
+}
+
+// Gán ID theo loại bản in, dựa vào hậu tố trong tên thẻ
+function variantId(card) {
+    const base = baseOf(card.id);
+    if (/\(Signature\)\s*$/i.test(card.name)) return `${base}*`;
+    if (/\(Overnumbered\)\s*$/i.test(card.name)) return base;
+    if (/\(Metal\)\s*$/i.test(card.name)) return `${base}M`;
+    return card.id;
+}
+
+function groupById(cards) {
+    const groups = new Map();
+    for (const card of cards) {
+        if (!groups.has(card.id)) groups.set(card.id, []);
+        groups.get(card.id).push(card);
+    }
+    return groups;
+}
+
+function dedupeCards(cards) {
+    // Bước 1: Bỏ bản ghi trùng lặp mà API trả về (cùng ID, cùng nội dung,
+    // một bản thiếu tcgplayerId). Hay gặp ở set Vendetta.
+    const copies = new Set();
+    for (const group of groupById(cards).values()) {
+        if (group.length === 1) continue;
+        const withTcg = group.filter(c => c.tcgplayerId);
+        for (const card of group) {
+            if (!card.tcgplayerId && withTcg.some(c => c.text === card.text)) {
+                copies.add(card);
+            }
+        }
+    }
+    const kept = cards.filter(c => !copies.has(c));
+    const dropped = copies.size;
+
+    // Bước 2: Các bản in khác nhau nhưng trùng ID
+    // (Signature / Overnumbered / Metal) → gán ID theo loại bản in.
+    for (const group of groupById(kept).values()) {
+        if (group.length === 1) continue;
+        for (const card of group) {
+            card.id = variantId(card);
+            card.isSignature = card.id.endsWith('*');
+        }
+    }
+
+    // Bước 3: Nếu vẫn còn trùng (vd: thẻ promo khác nhau cùng số),
+    // thẻ đầu tiên giữ ID cũ, các thẻ sau thêm hậu tố tcgplayerId.
+    const used = new Set();
+    let renamed = 0;
+    for (const card of kept) {
+        if (used.has(card.id)) {
+            const suffix = card.tcgplayerId || renamed + 1;
+            let newId = `${card.id}-${suffix}`;
+            let n = 2;
+            while (used.has(newId)) newId = `${card.id}-${suffix}-${n++}`;
+            card.id = newId;
+            renamed++;
+        }
+        used.add(card.id);
+    }
+
+    return { cards: kept, dropped, renamed };
+}
+
+module.exports = { dedupeCards };
+
+if (require.main === module) {
+    const cards = JSON.parse(fs.readFileSync(CARDS_PATH, 'utf8'));
+    const result = dedupeCards(cards);
+    fs.writeFileSync(CARDS_PATH, JSON.stringify(result.cards, null, 2) + '\n');
+    console.log(`Trước: ${cards.length} thẻ`);
+    console.log(`Bỏ bản ghi trùng: ${result.dropped}`);
+    console.log(`Đổi ID để không trùng: ${result.renamed}`);
+    console.log(`Sau: ${result.cards.length} thẻ, tất cả ID đều duy nhất`);
+}

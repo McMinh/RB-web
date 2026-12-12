@@ -150,19 +150,8 @@ function renderCollection() {
     }
 
     container.innerHTML = entries.map(e => cardHTML(e.card, e.qty, e.id, true)).join('');
-    attachCardEvents(container);
     setupLazyLoad();
-
-    // Gắn sự kiện
-    container.querySelectorAll('[data-action]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const id = btn.dataset.id;
-            const action = btn.dataset.action;
-            if (action === 'inc') changeQty(id, 1);
-            if (action === 'dec') changeQty(id, -1);
-            if (action === 'del') changeQty(id, -9999);
-        });
-    });
+    // Sự kiện click được xử lý tập trung ở cuối file (event delegation)
 }
 
 // ============================================
@@ -342,9 +331,7 @@ function renderSearchResults() {
     + (results.length > 200 
         ? `<div class="empty">... và ${results.length - 200} thẻ khác</div>` 
         : '');
-
-    // ← GẮN SỰ KIỆN CHO NÚT + CLICK ẢNH
-    attachCardEvents(container);
+    // Sự kiện click được xử lý tập trung ở cuối file (event delegation)
 }
 
 // ============================================
@@ -471,8 +458,8 @@ function handleManualAdd() {
 // ============================================
 function downloadTemplate() {
     const csv = `card_id,quantity,note
-UNL-060/219,1,Ví dụ
-OGN-001/298,2,Ví dụ
+UNL-060,1,Ví dụ
+OGN-001,2,Ví dụ
 `;
     downloadFile(csv, 'template.csv', 'text/csv;charset=utf-8');
 }
@@ -627,36 +614,6 @@ function populateFilters() {
 }
 
 // ============================================
-// GẮN SỰ KIỆN CHO CARD (nút + click ảnh)
-// ============================================
-function attachCardEvents(container) {
-    // Nút thêm/bớt/xóa
-    container.querySelectorAll('[data-action]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const id = btn.dataset.id;
-            const action = btn.dataset.action;
-            if (action === 'inc') changeQty(id, 1);
-            if (action === 'dec') changeQty(id, -1);
-            if (action === 'del') {
-                if (confirm(`Xóa thẻ ${id} khỏi bộ sưu tập?`)) {
-                    changeQty(id, -9999);
-                }
-            }
-        });
-    });
-
-    // Click vào ảnh → mở modal
-    container.querySelectorAll('.card-thumb').forEach(img => {
-        img.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const cardId = img.dataset.cardId;
-            openImageModal(cardId);
-        });
-    });
-}
-
-// ============================================
 // MODAL XEM ẢNH LỚN
 // ============================================
 function openImageModal(cardId) {
@@ -714,24 +671,6 @@ function openImageModal(cardId) {
         `;
     }
 
-    // Gắn sự kiện cho nút trong modal
-    actionsEl.querySelectorAll('[data-action]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const action = btn.dataset.action;
-            const id = btn.dataset.id;
-            if (action === 'inc') changeQty(id, 1);
-            if (action === 'dec') changeQty(id, -1);
-            if (action === 'del') {
-                if (confirm(`Xóa thẻ ${id} khỏi bộ sưu tập?`)) {
-                    changeQty(id, -9999);
-                }
-            }
-            // Refresh modal sau khi thay đổi
-            openImageModal(id);
-        });
-    });
-
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
 }
@@ -762,7 +701,9 @@ function setupModal() {
 
 // ============================================
 // EVENT DELEGATION - GLOBAL CLICK HANDLER
-// Đặt ở CUỐI FILE, NGOÀI MỌI HÀM
+// Đây là NƠI DUY NHẤT xử lý click cho nút +/−/xóa và ảnh thẻ
+// (kể cả trong modal). Đừng gắn thêm addEventListener cho từng nút,
+// nếu không mỗi lần bấm sẽ bị xử lý nhiều lần.
 // ============================================
 document.addEventListener('click', function(e) {
     // Xử lý nút thêm/bớt/xóa
@@ -773,13 +714,15 @@ document.addEventListener('click', function(e) {
         
         const id = btn.dataset.id;
         const action = btn.dataset.action;
-        console.log('🖱️ Click:', action, '/', id);
-        
+
         if (action === 'inc') changeQty(id, 1);
         else if (action === 'dec') changeQty(id, -1);
         else if (action === 'del') {
-            if (confirm('Xóa thẻ ' + id + '?')) changeQty(id, -9999);
+            if (confirm(`Xóa thẻ ${id} khỏi bộ sưu tập?`)) changeQty(id, -9999);
         }
+
+        // Nếu bấm trong modal thì cập nhật lại modal
+        if (btn.closest('#image-modal')) openImageModal(id);
         return;
     }
     
