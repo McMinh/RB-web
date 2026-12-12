@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadCardDatabase();
     await loadIdMigration();
     migrateCollectionIds();
-    removeTokenCards();
+    removeExcludedCards();
     moveInvalidFoil();
     setupTabs();
     setupEventListeners();
@@ -96,21 +96,26 @@ function migrateCollectionIds() {
     if (changed) console.log(`Đã chuyển ${changed} thẻ sang ID mới.`);
 }
 
-// Thẻ Token đã bị bỏ khỏi danh sách thẻ: xóa khỏi bộ sưu tập đã lưu (nếu có)
-const REMOVED_TOKEN_IDS = [
+// Thẻ đã bị bỏ khỏi danh sách thẻ (Token, Rune Common): xóa khỏi bộ sưu tập đã lưu (nếu có)
+const REMOVED_CARD_IDS = [
+    // Token
     'UNL-T01', 'UNL-T02', 'UNL-T03', 'UNL-T04', 'UNL-T05', 'UNL-T06', 'UNL-T07', 'UNL-T08',
     'SFD-T03', 'VEN-T04', 'OGN-271', 'OGN-272', 'OGN-273', 'OGN-274',
+    // Rune Common
+    'OGN-007', 'OGN-042', 'OGN-089', 'OGN-126', 'OGN-166', 'OGN-214',
+    'VEN-R01', 'VEN-R02', 'VEN-R03', 'VEN-R04', 'VEN-R05', 'VEN-R06',
+    'RAD-R01', 'RAD-R02', 'RAD-R03', 'RAD-R04', 'RAD-R05', 'RAD-R06',
 ];
 
-function removeTokenCards() {
+function removeExcludedCards() {
     const collection = loadCollection();
     const foil = loadFoil();
-    const found = REMOVED_TOKEN_IDS.filter(id => id in collection || id in foil);
+    const found = REMOVED_CARD_IDS.filter(id => id in collection || id in foil);
     if (!found.length) return;
     found.forEach(id => { delete collection[id]; delete foil[id]; });
     saveCollection(collection);
     saveFoil(foil);
-    console.log(`Đã bỏ ${found.length} thẻ Token khỏi bộ sưu tập: ${found.join(', ')}`);
+    console.log(`Đã bỏ ${found.length} thẻ không còn trong danh sách: ${found.join(', ')}`);
 }
 
 // Tìm ID chuẩn cho ID người dùng nhập (CSV, thêm tay):
