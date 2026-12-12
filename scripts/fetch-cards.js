@@ -17,6 +17,9 @@ const { dedupeCards } = require('./dedupe-cards');
 const GALLERY_URL = 'https://playriftbound.com/en-us/card-gallery/';
 const DATA_DIR = path.join(__dirname, '..', 'data');
 const OUTPUT_PATH = path.join(DATA_DIR, 'cards.json');
+// Thẻ có thật nhưng thư viện chính thức chưa có (vd: Rune Showcase của VEN, UNL, SFD).
+// Được gộp vào sau dữ liệu chính thức; thẻ nào thư viện đã có thì dùng bản chính thức.
+const SUPPLEMENT_PATH = path.join(DATA_DIR, 'cards-supplement.json');
 
 // ============================================
 // TẢI TRANG
@@ -188,6 +191,12 @@ async function main(htmlFile) {
 
     const { cards, renamed } = dedupeCards(kept);
     if (renamed) console.log(`   Đổi ${renamed} ID trùng`);
+
+    // Gộp thẻ bổ sung (không ghi đè thẻ thư viện chính thức đã có)
+    const officialIds = new Set(cards.map(c => c.id));
+    const supplement = readJson(SUPPLEMENT_PATH, []).filter(c => !officialIds.has(c.id));
+    cards.push(...supplement);
+    if (supplement.length) console.log(`   Thêm ${supplement.length} thẻ từ cards-supplement.json`);
 
     // Không ghi đè nếu số thẻ giảm mạnh (trang lỗi hoặc đổi cấu trúc)
     const old = readJson(OUTPUT_PATH, []);
