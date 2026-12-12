@@ -1,0 +1,35 @@
+# Thử API Riftbound chính thức của Riot để tìm ảnh cho các thẻ bổ sung.
+# Cần secret RIOT_API_KEY. Kết quả được commit lại vào chính nhánh đang chạy.
+name: Thử API Riot (ảnh Rune Showcase)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-hbbm11]
+    paths:
+      - 'scripts/riot-api-runes.js'
+      - '.github/workflows/riot-api-runes.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Gọi API Riot
+        env:
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
+        run: node scripts/riot-api-runes.js
+      - name: Lưu kết quả vào nhánh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898499+github-actions[bot]@users.noreply.github.com"
+          git add data/riot-api-report.json data/cards-supplement.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Kết quả thử API Riot"
+          git push origin HEAD:${{ github.ref_name }}
