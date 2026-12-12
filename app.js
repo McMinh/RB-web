@@ -34,6 +34,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderCollection();
     renderStats();
     renderSearchResults();
+    if (typeof initDecks === 'function') initDecks();   // deck.js
 });
 
 // ============================================
@@ -206,11 +207,14 @@ function setupEventListeners() {
     document.getElementById('clear-collection').addEventListener('click', clearCollection);
 
     // Đóng menu "Thao tác" sau khi chọn, hoặc khi bấm ra ngoài
-    const menu = document.querySelector('.menu');
-    menu.querySelectorAll('.menu-item').forEach(b =>
-        b.addEventListener('click', () => menu.removeAttribute('open')));
+    document.querySelectorAll('.menu').forEach(menu => {
+        menu.querySelectorAll('.menu-item').forEach(b =>
+            b.addEventListener('click', () => menu.removeAttribute('open')));
+    });
     document.addEventListener('click', e => {
-        if (!e.target.closest('.menu')) menu.removeAttribute('open');
+        document.querySelectorAll('.menu[open]').forEach(menu => {
+            if (!menu.contains(e.target)) menu.removeAttribute('open');
+        });
     });
 
     // Search: đổi bộ lọc thì quay về trang đầu
@@ -434,6 +438,7 @@ function renderAll() {
     renderCollection();
     renderSearchResults();
     renderStats();
+    if (typeof renderDeck === 'function') renderDeck();   // cập nhật thẻ thiếu trong tab Deck
 }
 
 // ============================================

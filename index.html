@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#12101f">
     <title>Riftbound Collection Manager</title>
     <!-- Đổi số ?v= mỗi khi sửa style.css hoặc app.js, để trình duyệt tải bản mới thay vì dùng bản cũ đã lưu -->
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
     <header class="app-header">
@@ -24,6 +24,7 @@
     <nav class="tabs" aria-label="Chuyển tab">
         <button class="tab active" data-tab="collection"><span class="tab-icon">📚</span><span class="tab-label">Bộ sưu tập</span></button>
         <button class="tab" data-tab="search"><span class="tab-icon">🔍</span><span class="tab-label">Tìm thẻ</span></button>
+        <button class="tab" data-tab="deck"><span class="tab-icon">🗂️</span><span class="tab-label">Deck</span></button>
         <button class="tab" data-tab="import"><span class="tab-icon">📥</span><span class="tab-label">Import</span></button>
         <button class="tab" data-tab="stats"><span class="tab-icon">📊</span><span class="tab-label">Thống kê</span></button>
     </nav>
@@ -75,6 +76,79 @@
             <div class="load-more-wrap">
                 <button id="load-more" class="btn btn-ghost" hidden>Xem thêm</button>
             </div>
+        </section>
+
+        <!-- TAB: DECK BUILDER -->
+        <section id="tab-deck" class="tab-content">
+            <div class="toolbar deck-toolbar">
+                <div class="toolbar-row">
+                    <select id="deck-select" class="field" aria-label="Chọn deck"></select>
+                    <button id="deck-new" class="btn">＋ Deck mới</button>
+                </div>
+                <div class="toolbar-row">
+                    <input type="text" id="deck-name" class="field" placeholder="Tên deck" aria-label="Tên deck" autocomplete="off">
+                    <details class="menu">
+                        <summary class="btn btn-ghost" aria-label="Thao tác với deck">⋯ <span class="menu-label">Thao tác</span></summary>
+                        <div class="menu-list">
+                            <button id="deck-duplicate" class="menu-item">📑 Nhân bản deck</button>
+                            <button id="deck-delete" class="menu-item menu-danger">🗑️ Xóa deck</button>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <div id="deck-summary" class="deck-summary"></div>
+
+            <div class="deck-seg" role="tablist">
+                <button class="deck-seg-btn active" data-pane="deck">🗂️ Deck</button>
+                <button class="deck-seg-btn" data-pane="add">＋ Thêm thẻ</button>
+            </div>
+
+            <div id="deck-layout" class="deck-layout" data-pane="deck">
+                <div class="deck-pane deck-pane-list">
+                    <div id="deck-checks"></div>
+                    <div id="deck-list"></div>
+
+                    <details class="panel deck-io">
+                        <summary><h2>📋 Nhập / xuất danh sách deck</h2></summary>
+                        <p>Dán danh sách dạng <code>3 Tên thẻ</code> hoặc <code>3 Tên thẻ (MÃ)</code>, mỗi thẻ một dòng. Có thể chia mục <code>Legend:</code>, <code>Champion:</code>, <code>Main Deck:</code>, <code>Battlefields:</code>, <code>Runes:</code>.</p>
+                        <textarea id="deck-text" class="field deck-textarea" rows="10" spellcheck="false" placeholder="# Tên deck&#10;Legend:&#10;1 ...&#10;Main Deck:&#10;3 ...&#10;Runes:&#10;6 Fury Rune"></textarea>
+                        <div class="deck-io-buttons">
+                            <button id="deck-import-text" class="btn">📥 Nhập thành deck mới</button>
+                            <button id="deck-export-text" class="btn btn-ghost">📤 Xuất deck này</button>
+                            <button id="deck-export-missing" class="btn btn-ghost">🛒 Danh sách thẻ thiếu</button>
+                            <button id="deck-copy-text" class="btn btn-ghost">Copy</button>
+                            <button id="deck-download-text" class="btn btn-ghost">Tải .txt</button>
+                        </div>
+                        <p id="deck-text-log" class="deck-hint" aria-live="polite"></p>
+                    </details>
+                </div>
+
+                <div class="deck-pane deck-pane-add">
+                    <div class="toolbar">
+                        <input type="search" id="deck-search" class="field field-search" placeholder="Tìm thẻ để thêm vào deck..." autocomplete="off">
+                        <div class="toolbar-row">
+                            <select id="deck-filter-type" class="field" aria-label="Loại thẻ">
+                                <option value="">Loại thẻ</option>
+                                <option value="Legend">Legend</option>
+                                <option value="Champion">Champion</option>
+                                <option value="Unit">Unit</option>
+                                <option value="Spell">Spell</option>
+                                <option value="Gear">Gear</option>
+                                <option value="Battlefield">Battlefield</option>
+                            </select>
+                        </div>
+                        <label class="check"><input type="checkbox" id="deck-only-legal" checked> Chỉ thẻ hợp domain của Legend</label>
+                        <label class="check"><input type="checkbox" id="deck-only-owned"> Chỉ thẻ đang có</label>
+                    </div>
+                    <p class="result-count"><span id="deck-search-hint"></span> <span id="deck-search-count"></span></p>
+                    <div id="deck-search-results" class="deck-rows"></div>
+                    <div class="load-more-wrap">
+                        <button id="deck-load-more" class="btn btn-ghost" hidden>Xem thêm</button>
+                    </div>
+                </div>
+            </div>
+            <div id="deck-toast" class="deck-toast" role="status" aria-live="polite"></div>
         </section>
 
         <!-- TAB: IMPORT -->
@@ -134,6 +208,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=10"></script>
+    <script src="app.js?v=11"></script>
+    <script src="deck.js?v=11"></script>
 </body>
 </html>
