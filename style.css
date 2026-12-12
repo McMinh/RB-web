@@ -522,12 +522,13 @@ input[type="file"].field {
     white-space: nowrap;
 }
 
-.tag.domain-Chaos { background: #c0392b33; color: #ff6b6b; }
-.tag.domain-Order { background: #3498db33; color: #74b9ff; }
-.tag.domain-Body { background: #27ae6033; color: #55efc4; }
-.tag.domain-Mind { background: #9b59b633; color: #d6a2e8; }
-.tag.domain-Calm { background: #16a08533; color: #81ecec; }
-.tag.domain-Fury { background: #e67e2233; color: #fab1a0; }
+/* Màu Domain: Body cam, Order vàng, Calm xanh lá, Fury đỏ, Mind xanh dương, Chaos tím */
+.tag.domain-Body { background: #f0803c33; color: #ffa463; }
+.tag.domain-Order { background: #f5c51833; color: #ffd84d; }
+.tag.domain-Calm { background: #2ecc7133; color: #5be08f; }
+.tag.domain-Fury { background: #e5383b33; color: #ff6b6e; }
+.tag.domain-Mind { background: #3b82f633; color: #7cb2ff; }
+.tag.domain-Chaos { background: #9b59f633; color: #c49bff; }
 .tag.domain-Colorless { background: #95a5a633; color: #bdc3c7; }
 
 .tag.rarity-Common { background: #95a5a633; color: #bdc3c7; }
