@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadCardDatabase();
     await loadIdMigration();
     migrateCollectionIds();
+    removeTokenCards();
     setupTabs();
     setupEventListeners();
     populateFilters();
@@ -90,6 +91,23 @@ function migrateCollectionIds() {
     saveCollection(migrated);
     localStorage.setItem(ID_VERSION_KEY, String(ID_VERSION));
     if (changed) console.log(`Đã chuyển ${changed} thẻ sang ID mới.`);
+}
+
+// Thẻ Token đã bị bỏ khỏi danh sách thẻ: xóa khỏi bộ sưu tập đã lưu (nếu có)
+const REMOVED_TOKEN_IDS = [
+    'UNL-T01', 'UNL-T02', 'UNL-T03', 'UNL-T04', 'UNL-T05', 'UNL-T06', 'UNL-T07', 'UNL-T08',
+    'SFD-T03', 'VEN-T04', 'OGN-271', 'OGN-272', 'OGN-273', 'OGN-274',
+];
+
+function removeTokenCards() {
+    const collection = loadCollection();
+    const foil = loadFoil();
+    const found = REMOVED_TOKEN_IDS.filter(id => id in collection || id in foil);
+    if (!found.length) return;
+    found.forEach(id => { delete collection[id]; delete foil[id]; });
+    saveCollection(collection);
+    saveFoil(foil);
+    console.log(`Đã bỏ ${found.length} thẻ Token khỏi bộ sưu tập: ${found.join(', ')}`);
 }
 
 // Tìm ID chuẩn cho ID người dùng nhập (CSV, thêm tay):
