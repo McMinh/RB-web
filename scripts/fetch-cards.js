@@ -1,181 +1,215 @@
 // scripts/fetch-cards.js
+// Tải toàn bộ thẻ từ thư viện thẻ chính thức của Riot:
+//   https://playriftbound.com/en-us/card-gallery/
+//
 // Chạy: node scripts/fetch-cards.js
+//
+// Trang thư viện là một trang Next.js: toàn bộ danh sách thẻ nằm sẵn trong
+// thẻ <script id="__NEXT_DATA__"> của HTML, nên chỉ cần tải 1 trang và đọc JSON.
+//
+// Lưu ý: thư viện chính thức không có thẻ promo (OPP, PR, Judge).
 
 const fs = require('fs');
 const path = require('path');
 const https = require('https');
 const { dedupeCards } = require('./dedupe-cards');
-const { buildTotalToSet, printedId } = require('./card-ids');
 
-const API_BASE = 'https://api.riftcodex.com/cards';
-const OUTPUT_PATH = path.join(__dirname, '..', 'data', 'cards.json');
-const PAGE_SIZE = 100; // tối đa API cho phép
-const DELAY = 150; // ms giữa các request
+const GALLERY_URL = 'https://playriftbound.com/en-us/card-gallery/';
+const DATA_DIR = path.join(__dirname, '..', 'data');
+const OUTPUT_PATH = path.join(DATA_DIR, 'cards.json');
 
 // ============================================
-// HTTP GET
+// TẢI TRANG
 // ============================================
-function httpGet(url) {
+function httpGetText(url, redirects = 5) {
     return new Promise((resolve, reject) => {
-        https.get(url, (res) => {
+        const req = https.get(url, { headers: { 'User-Agent': 'RB-web card fetcher' } }, (res) => {
+            if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirects > 0) {
+                res.resume();
+                return resolve(httpGetText(new URL(res.headers.location, url).href, redirects - 1));
+            }
             let data = '';
+            res.setEncoding('utf8');
             res.on('data', chunk => data += chunk);
             res.on('end', () => {
-                if (res.statusCode !== 200) {
-                    return reject(new Error(`HTTP ${res.statusCode}`));
-                }
-                try { resolve(JSON.parse(data)); }
-                catch (e) { reject(new Error(`JSON parse error: ${e.message}`)); }
+                if (res.statusCode !== 200) return reject(new Error(`HTTP ${res.statusCode}`));
+                resolve(data);
             });
-        }).on('error', reject);
+        });
+        req.on('error', reject);
+        req.setTimeout(90000, () => req.destroy(new Error('Hết thời gian chờ')));
     });
 }
 
-function sleep(ms) {
-    return new Promise(r => setTimeout(r, ms));
-}
-
-// ============================================
-// FETCH TẤT CẢ THẺ TỪ RIFTCODEX
-// ============================================
-async function httpGetWithRetry(url, tries = 3) {
+async function httpGetTextWithRetry(url, tries = 3) {
     for (let i = 1; ; i++) {
         try {
-            return await httpGet(url);
+            return await httpGetText(url);
         } catch (err) {
             if (i >= tries) throw err;
             console.log(`⚠️  ${err.message}, thử lại (${i}/${tries - 1})...`);
-            await sleep(1000 * i);
+            await new Promise(r => setTimeout(r, 2000 * i));
         }
     }
 }
 
-async function fetchAllCards() {
-    console.log('📡 Đang tải thẻ từ Riftcodex...');
+// ============================================
+// ĐỌC DANH SÁCH THẺ TỪ __NEXT_DATA__
+// ============================================
+function extractNextData(html) {
+    const m = html.match(/<script id="__NEXT_DATA__" type="application\/json"[^>]*>([\s\S]*?)<\/script>/);
+    if (!m) throw new Error('Không tìm thấy __NEXT_DATA__ (trang thư viện đã đổi cấu trúc?)');
+    return JSON.parse(m[1]);
+}
 
-    const allCards = [];
-    let page = 1;
-    let totalPages = 1;
-    let total = 0;
-
-    // Lỗi mạng sẽ dừng hẳn script (không ghi file),
-    // để không bao giờ ghi đè cards.json bằng dữ liệu thiếu.
-    while (page <= totalPages) {
-        const url = `${API_BASE}?page=${page}&size=${PAGE_SIZE}`;
-        process.stdout.write(`   Trang ${page}/${totalPages}... `);
-
-        const data = await httpGetWithRetry(url);
-        const items = data.items || [];
-        totalPages = data.pages || totalPages;
-        total = data.total || total;
-
-        allCards.push(...items);
-        console.log(`${items.length} thẻ (tổng: ${allCards.length})`);
-
-        page++;
-        await sleep(DELAY);
-    }
-
-    if (total && allCards.length !== total) {
-        throw new Error(`API báo ${total} thẻ nhưng chỉ tải được ${allCards.length}`);
-    }
-
-    console.log(`\n✅ Đã tải ${allCards.length} thẻ\n`);
-    return allCards;
+// Gom mọi danh sách có phần tử chứa "publicCode" (thẻ bài), bỏ trùng theo id
+function findGalleryCards(nextData) {
+    const found = new Map();
+    const walk = (node, depth) => {
+        if (!node || typeof node !== 'object' || depth > 15) return;
+        if (Array.isArray(node)) {
+            if (node.length && node[0] && typeof node[0] === 'object' && 'publicCode' in node[0]) {
+                for (const c of node) if (c && c.id && !found.has(c.id)) found.set(c.id, c);
+                return;
+            }
+            node.forEach(v => walk(v, depth + 1));
+        } else {
+            Object.values(node).forEach(v => walk(v, depth + 1));
+        }
+    };
+    walk(nextData.props || nextData, 0);
+    if (found.size === 0) throw new Error('Không tìm thấy thẻ nào trong __NEXT_DATA__');
+    return [...found.values()];
 }
 
 // ============================================
-// CHUẨN HÓA DỮ LIỆU
+// CHUẨN HÓA
 // ============================================
-function normalizeCard(raw, totalToSet) {
-    // === ID thẻ: mã in trên thẻ (xem scripts/card-ids.js) ===
-    const id = printedId(raw.riftbound_id || raw.id || '', totalToSet);
-    const isSignature = id.includes('*');
+const firstLabel = list => (Array.isArray(list) && list[0] ? list[0].label : '') || '';
 
-    // === Domain ===
-    let domain = raw.classification?.domain || [];
-    if (!Array.isArray(domain)) domain = [domain];
-    const domainStr = domain.length > 1 
-        ? domain.join('/')
-        : (domain[0] || '');
-    
+function htmlToText(html) {
+    if (!html || html === '<p>[NO TEXT]</p>') return '';
+    return html
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/p>\s*<p>/gi, '\n')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+        .replace(/&amp;/g, '&')
+        .split('\n').map(l => l.trim()).filter(Boolean).join('\n');
+}
+
+// "UNL-116a/219" → { id: "UNL-116a", number: 116, total: 219, alt, signature, overnumbered }
+function parsePublicCode(publicCode) {
+    const [head, totalStr] = String(publicCode || '').split('/');
+    const m = head.match(/^[A-Z0-9]+-([A-Z]*)(\d+)([a-z]*)(\*?)$/i);
+    const total = totalStr ? parseInt(totalStr, 10) : null;
+    if (!m) return { id: head, alt: false, signature: false, overnumbered: false };
+    const [, prefix, num, letters, star] = m;
+    const signature = star === '*';
     return {
-        id: id,
-        name: raw.name || '',
-        type: raw.classification?.type || '',
-        supertype: raw.classification?.supertype || '',
-        domain: domainStr,
-        rarity: raw.classification?.rarity || '',
-        set: raw.set?.label || '',
-        energy: raw.attributes?.energy ?? null,
-        might: raw.attributes?.might ?? null,
-        power: raw.attributes?.power ?? null,
-        text: raw.text?.plain || '',
-        image: raw.media?.image_url || '',
-        artist: raw.media?.artist || '',
-        tcgplayerId: raw.tcgplayer_id ? parseInt(raw.tcgplayer_id) : null,
-        collectorNumber: raw.collector_number ?? null,
-        tags: raw.tags || [],
-        isSignature: isSignature,
-        isAlternateArt: raw.metadata?.alternate_art || false,
+        id: head,
+        alt: letters.includes('a'),
+        signature,
+        overnumbered: !signature && !prefix && total != null && Number(num) > total,
     };
+}
+
+function normalizeCard(g) {
+    const code = parsePublicCode(g.publicCode);
+    const type = firstLabel(g.cardType?.type);
+    const supertype = firstLabel(g.cardType?.superType);
+
+    // Tên hiển thị: "Ahri - Alluring", kèm loại bản in
+    let name = g.name || '';
+    if (g.subtitle && supertype !== 'Signature') name = `${name} - ${g.subtitle}`;
+    if (code.signature) name += ' (Signature)';
+    else if (code.overnumbered) name += ' (Overnumbered)';
+    else if (code.alt) name += ' (Alternate Art)';
+
+    const text = [g.text?.richText?.body, g.effect?.richText?.body]
+        .map(htmlToText).filter(Boolean).join('\n');
+    const num = v => (v?.value?.id ?? null);
+
+    return {
+        id: code.id,
+        name,
+        type,
+        supertype,
+        domain: (g.domain?.values || []).map(d => d.label).join('/'),
+        rarity: g.rarity?.value?.label || '',
+        set: g.set?.value?.label || '',
+        energy: num(g.energy),
+        might: g.mightBonus ? null : num(g.might),
+        power: num(g.power),
+        text,
+        image: g.cardImage?.url || '',
+        artist: (g.illustrator?.values || []).map(a => a.label).filter(Boolean).join(', '),
+        tcgplayerId: null,
+        collectorNumber: g.collectorNumber ?? null,
+        tags: g.tags?.tags || [],
+        isSignature: code.signature,
+        isAlternateArt: code.alt,
+    };
+}
+
+function readJson(file, fallback) {
+    return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback;
 }
 
 // ============================================
 // MAIN
 // ============================================
-(async () => {
+async function main(htmlFile) {
     console.log('═══════════════════════════════════════');
     console.log('  RIFTBOUND CARD FETCHER');
-    console.log('  Nguồn: Riftcodex API (miễn phí)');
+    console.log('  Nguồn: thư viện thẻ chính thức của Riot');
     console.log('═══════════════════════════════════════\n');
-    
-    try {
-        const rawCards = await fetchAllCards();
-        
-        if (rawCards.length === 0) {
-            throw new Error('Không có thẻ nào được tải');
-        }
-        
-        // Chuẩn hóa
-        console.log('🔀 Đang chuẩn hóa dữ liệu...');
-        const totalToSet = buildTotalToSet(rawCards);
-        const normalized = rawCards.map(raw => normalizeCard(raw, totalToSet));
 
-        // Đảm bảo ID không trùng
-        const { cards, dropped, renamed } = dedupeCards(normalized);
-        console.log(`   Bỏ ${dropped} bản ghi trùng, đổi ${renamed} ID trùng`);
-        
-        // Chặn trường hợp API trả thiếu dữ liệu: không ghi đè nếu số thẻ giảm mạnh
-        if (fs.existsSync(OUTPUT_PATH)) {
-            const oldCount = JSON.parse(fs.readFileSync(OUTPUT_PATH, 'utf8')).length;
-            if (cards.length < oldCount * 0.95) {
-                throw new Error(`Số thẻ giảm từ ${oldCount} xuống ${cards.length}, không ghi đè. ` +
-                    `Kiểm tra lại API trước khi cập nhật.`);
-            }
-        }
+    // Cho phép đọc HTML đã lưu sẵn để thử: node scripts/fetch-cards.js trang.html
+    console.log(`📡 Đang tải ${htmlFile || GALLERY_URL}`);
+    const html = htmlFile ? fs.readFileSync(htmlFile, 'utf8') : await httpGetTextWithRetry(GALLERY_URL);
 
-        // Ghi file
-        fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
-        fs.writeFileSync(OUTPUT_PATH, JSON.stringify(cards, null, 2) + '\n');
-        
-        console.log(`💾 Đã lưu: ${OUTPUT_PATH}`);
-        console.log(`📦 Tổng số thẻ: ${cards.length}\n`);
-        
-        // Thống kê theo set
-        const sets = {};
-        cards.forEach(c => { sets[c.set] = (sets[c.set] || 0) + 1; });
-        console.log('📊 Phân bố theo set:');
-        Object.entries(sets)
-            .sort((a, b) => b[1] - a[1])
-            .forEach(([set, count]) => console.log(`   ${set}: ${count}`));
-        
-        // Thẻ mẫu
-        console.log('\n🔍 Thẻ mẫu:');
-        console.log(JSON.stringify(cards[0], null, 2));
-        
-    } catch (err) {
+    const galleryCards = findGalleryCards(extractNextData(html));
+    console.log(`✅ Tìm thấy ${galleryCards.length} thẻ trong thư viện\n`);
+
+    const { cards, renamed } = dedupeCards(galleryCards.map(normalizeCard));
+    if (renamed) console.log(`   Đổi ${renamed} ID trùng`);
+
+    // Không ghi đè nếu số thẻ giảm mạnh (trang lỗi hoặc đổi cấu trúc)
+    const old = readJson(OUTPUT_PATH, []);
+    if (cards.length < old.length * 0.95) {
+        throw new Error(`Số thẻ giảm từ ${old.length} xuống ${cards.length}, không ghi đè. ` +
+            'Kiểm tra lại trang thư viện trước khi cập nhật.');
+    }
+
+    // Báo các ID cũ không còn (thẻ đã lưu với ID này sẽ hiện "Không rõ")
+    const newIds = new Set(cards.map(c => c.id));
+    const missing = old.map(c => c.id).filter(id => !newIds.has(id));
+    if (missing.length) {
+        console.log(`⚠️  ${missing.length} ID không còn trong dữ liệu mới: ${missing.join(', ')}`);
+    }
+
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(OUTPUT_PATH, JSON.stringify(cards, null, 2) + '\n');
+
+    console.log(`💾 Đã lưu: ${OUTPUT_PATH}`);
+    console.log(`📦 Tổng số thẻ: ${cards.length}\n`);
+
+    const sets = {};
+    cards.forEach(c => { sets[c.set] = (sets[c.set] || 0) + 1; });
+    console.log('📊 Phân bố theo set:');
+    Object.entries(sets)
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([set, count]) => console.log(`   ${set}: ${count}`));
+}
+
+module.exports = { extractNextData, findGalleryCards, normalizeCard, parsePublicCode };
+
+if (require.main === module) {
+    main(process.argv[2]).catch(err => {
         console.error('\n❌ Lỗi:', err.message);
         process.exit(1);
-    }
-})();
+    });
+}
