@@ -223,6 +223,7 @@ function setupEventListeners() {
     document.getElementById('filter-set').addEventListener('change', newSearch);
     document.getElementById('filter-domain').addEventListener('change', newSearch);
     document.getElementById('filter-rarity').addEventListener('change', newSearch);
+    document.getElementById('filter-type').addEventListener('change', newSearch);
     document.getElementById('load-more').addEventListener('click', () => {
         searchLimit += SEARCH_PAGE;
         renderSearchResults();
@@ -497,6 +498,7 @@ function renderSearchResults() {
     const set = document.getElementById('filter-set').value;
     const domain = document.getElementById('filter-domain').value;
     const rarity = document.getElementById('filter-rarity').value;
+    const type = document.getElementById('filter-type').value;
     const container = document.getElementById('search-results');
     const countEl = document.getElementById('search-count');
     const moreBtn = document.getElementById('load-more');
@@ -510,6 +512,7 @@ function renderSearchResults() {
         if (set && c.set !== set) return false;
         if (domain && !c.domain.split('/').map(d => d.trim()).includes(domain)) return false;
         if (rarity && c.rarity !== rarity) return false;
+        if (type && !matchesType(c, type)) return false;
         return true;
     });
 
@@ -825,7 +828,24 @@ function populateFilters() {
         opt.textContent = r;
         raritySelect.appendChild(opt);
     });
-    
+
+    // Fill dropdown Type (thứ tự cố định, chỉ hiện loại có trong dữ liệu)
+    const typeSelect = document.getElementById('filter-type');
+    typeSelect.innerHTML = '<option value="">Type</option>';
+    TYPE_FILTERS.filter(t => cardDatabase.some(c => matchesType(c, t))).forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = t;
+        typeSelect.appendChild(opt);
+    });
+}
+
+// Loại thẻ cho bộ lọc Type. "Champion" = Champion Unit; "Unit" gồm cả Champion Unit
+const TYPE_FILTERS = ['Legend', 'Champion', 'Unit', 'Spell', 'Gear', 'Rune', 'Battlefield'];
+
+function matchesType(card, type) {
+    if (type === 'Champion') return card.type === 'Unit' && card.supertype === 'Champion';
+    return card.type === type;
 }
 
 // ============================================
