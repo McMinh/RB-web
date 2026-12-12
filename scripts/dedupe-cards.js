@@ -59,19 +59,25 @@ function dedupeCards(cards) {
     }
 
     // Bước 3: Nếu vẫn còn trùng (vd: thẻ promo khác nhau cùng số),
-    // thẻ đầu tiên giữ ID cũ, các thẻ sau thêm hậu tố tcgplayerId.
-    const used = new Set();
+    // thẻ có tcgplayerId nhỏ nhất giữ ID cũ, các thẻ khác thêm hậu tố
+    // -<tcgplayerId>. Không phụ thuộc thứ tự API trả về, nên ID ổn định
+    // giữa các lần tải.
     let renamed = 0;
-    for (const card of kept) {
-        if (used.has(card.id)) {
-            const suffix = card.tcgplayerId || renamed + 1;
-            let newId = `${card.id}-${suffix}`;
-            let n = 2;
-            while (used.has(newId)) newId = `${card.id}-${suffix}-${n++}`;
-            card.id = newId;
+    const tcgKey = c => c.tcgplayerId || Number.MAX_SAFE_INTEGER;
+    for (const group of groupById(kept).values()) {
+        if (group.length === 1) continue;
+        const [, ...others] = [...group].sort((a, b) => tcgKey(a) - tcgKey(b));
+        others.forEach((card, i) => {
+            card.id = `${card.id}-${card.tcgplayerId || `v${i + 2}`}`;
             renamed++;
-        }
-        used.add(card.id);
+        });
+    }
+
+    // Kiểm tra lần cuối
+    const ids = new Set();
+    for (const card of kept) {
+        if (ids.has(card.id)) throw new Error(`ID vẫn bị trùng: ${card.id}`);
+        ids.add(card.id);
     }
 
     return { cards: kept, dropped, renamed };

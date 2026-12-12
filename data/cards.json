@@ -2631,7 +2631,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-156",
+    "id": "OPP-156-694620",
     "name": "Loyal Poro",
     "type": "Unit",
     "supertype": "",
@@ -2788,7 +2788,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-137",
+    "id": "OPP-137-694613",
     "name": "Sinister Poro",
     "type": "Unit",
     "supertype": "",
@@ -2942,7 +2942,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-009",
+    "id": "OPP-009-694606",
     "name": "Upstage Comedy",
     "type": "Spell",
     "supertype": "",
@@ -2962,7 +2962,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-001",
+    "id": "OPP-001-694605",
     "name": "Arena Kingpin",
     "type": "Unit",
     "supertype": "",
@@ -4512,7 +4512,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-137-662915",
+    "id": "OPP-137",
     "name": "Stormclaw Ursine",
     "type": "Unit",
     "supertype": "",
@@ -4534,7 +4534,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-001-662914",
+    "id": "OPP-001",
     "name": "Blazing Scorcher",
     "type": "Unit",
     "supertype": "",
@@ -6225,7 +6225,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-156-680437",
+    "id": "OPP-156",
     "name": "Laurent Duelist",
     "type": "Unit",
     "supertype": "",
@@ -6428,7 +6428,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-007",
+    "id": "OPP-007-680360",
     "name": "Garen - Rugged",
     "type": "Unit",
     "supertype": "Champion",
@@ -7626,7 +7626,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-009-680301",
+    "id": "OPP-009",
     "name": "Serrated Dirk",
     "type": "Gear",
     "supertype": "",
@@ -7671,7 +7671,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-007-680286",
+    "id": "OPP-007",
     "name": "Gem Jammer",
     "type": "Unit",
     "supertype": "",
