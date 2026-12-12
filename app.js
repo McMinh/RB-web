@@ -260,7 +260,8 @@ function cardHTML(card, qty, id) {
                 alt="${escapeHTML(name)}" 
                 loading="lazy"
                 data-card-id="${escapeHTML(id)}"
-                class="card-thumb"
+                class="card-thumb${isLandscape(image) ? ' rotated' : ''}"
+                onload="fitOrientation(this)"
                 onerror="this.parentElement.innerHTML='<div class=\\'card-image-placeholder\\'>🃏</div>'">`
         : `<div class="card-image-placeholder">🃏</div>`;
 
@@ -610,6 +611,25 @@ function renderBarChart(data, total) {
 }
 
 // ============================================
+// ẢNH NẰM NGANG (Battlefield)
+// Ảnh ngang được xoay thành dọc bằng CSS (class "rotated").
+// Hướng xoay chỉnh ở biến --landscape-rotate trong style.css.
+// ============================================
+
+// Đoán từ kích thước trong URL ảnh (vd: ...-1039x744.png) để xoay ngay, không bị nháy
+function isLandscape(url) {
+    const m = String(url || '').match(/-(\d+)x(\d+)\.\w+(\?|$)/);
+    return !!m && Number(m[1]) > Number(m[2]);
+}
+
+// Kiểm tra lại bằng kích thước thật sau khi ảnh tải xong
+function fitOrientation(img) {
+    if (img.naturalWidth && img.naturalHeight) {
+        img.classList.toggle('rotated', img.naturalWidth > img.naturalHeight);
+    }
+}
+
+// ============================================
 // UTIL
 // ============================================
 function escapeHTML(s) {
@@ -687,6 +707,8 @@ function openImageModal(cardId) {
     const tagsEl = document.getElementById('modal-tags');
     const actionsEl = document.getElementById('modal-actions');
 
+    modalImg.classList.toggle('rotated', isLandscape(card.image));
+    modalImg.onload = () => fitOrientation(modalImg);
     modalImg.src = card.image || '';
     modalImg.alt = card.name;
     title.textContent = card.name;
