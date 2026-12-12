@@ -709,6 +709,8 @@ function renderDeckSearch() {
         if (type === 'Champion') { if (!isChampionUnit(c)) return false; }
         else if (type && c.type !== type) return false;
         if (q && !c.name.toLowerCase().includes(q) && !c.id.toLowerCase().includes(q)) return false;
+        // Đã chọn Legend: ẩn mọi Legend khác (bỏ Legend hiện tại thì hiện lại)
+        if (legend && c.type === 'Legend' && c.id !== deck.legend) return false;
         // Luôn chỉ hiện thẻ hợp domain của Legend (khi đã chọn Legend)
         if (legend && c.type !== 'Legend') {
             if (cardDomains(c).some(d => !doms.includes(d))) return false;
