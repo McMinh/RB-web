@@ -5,6 +5,13 @@
 const STORAGE_KEY = 'riftbound_collection';
 let cardDatabase = [];  // Toàn bộ database thẻ
 let cardMap = {};       // id -> card object
+let idMigration = {};   // ID cũ -> ID mới (mã in trên thẻ)
+let cardIdLower = {};   // id viết thường -> id, để nhập không phân biệt hoa/thường
+
+// Phiên bản quy tắc ID. Tăng số này khi đổi ID thẻ, để bộ sưu tập đã lưu
+// được chuyển sang ID mới đúng một lần.
+const ID_VERSION_KEY = 'riftbound_ids_version';
+const ID_VERSION = 2;   // 2 = mã in trên thẻ (vd: UNL-116a, OGN-183-P)
 
 // ============================================
 // KHỞI TẠO
@@ -12,6 +19,8 @@ let cardMap = {};       // id -> card object
 document.addEventListener('DOMContentLoaded', async () => {
     document.body.style.overflow = '';
     await loadCardDatabase();
+    await loadIdMigration();
+    migrateCollectionIds();
     setupTabs();
     setupEventListeners();
     populateFilters();
@@ -29,7 +38,10 @@ async function loadCardDatabase() {
         const res = await fetch('data/cards.json');
         if (!res.ok) throw new Error('Không tải được data/cards.json');
         cardDatabase = await res.json();
-        cardDatabase.forEach(c => cardMap[c.id] = c);
+        cardDatabase.forEach(c => {
+            cardMap[c.id] = c;
+            cardIdLower[c.id.toLowerCase()] = c.id;
+        });
         console.log(`Đã tải ${cardDatabase.length} thẻ.`);
     } catch (err) {
         console.warn('Không tải được database thẻ:', err);
@@ -37,6 +49,53 @@ async function loadCardDatabase() {
         cardDatabase = [];
         cardMap = {};
     }
+}
+
+// ============================================
+// CHUYỂN ID CŨ SANG ID MỚI
+// ============================================
+async function loadIdMigration() {
+    try {
+        const res = await fetch('data/id-migration.json');
+        if (res.ok) idMigration = await res.json();
+    } catch (err) {
+        console.warn('Không tải được data/id-migration.json:', err);
+    }
+}
+
+// Chuyển bộ sưu tập đã lưu theo ID cũ sang ID mới, chỉ chạy một lần.
+// Đổi tất cả cùng lúc (không đổi từng thẻ) vì có ID cũ trùng với ID mới
+// của thẻ khác (vd: Signature/Overnumbered từng bị đảo).
+function migrateCollectionIds() {
+    const version = parseInt(localStorage.getItem(ID_VERSION_KEY)) || 1;
+    if (version >= ID_VERSION) return;
+
+    const collection = loadCollection();
+    if (Object.keys(collection).length === 0) {
+        // Chưa có thẻ nào: không có gì để chuyển, đánh dấu luôn là ID mới
+        localStorage.setItem(ID_VERSION_KEY, String(ID_VERSION));
+        return;
+    }
+    if (Object.keys(idMigration).length === 0) return;  // chưa tải được bảng chuyển đổi, để lần sau
+
+    const migrated = {};
+    let changed = 0;
+    for (const [id, qty] of Object.entries(collection)) {
+        const newId = idMigration[id] || id;
+        if (newId !== id) changed++;
+        migrated[newId] = (migrated[newId] || 0) + qty;
+    }
+    saveCollection(migrated);
+    localStorage.setItem(ID_VERSION_KEY, String(ID_VERSION));
+    if (changed) console.log(`Đã chuyển ${changed} thẻ sang ID mới.`);
+}
+
+// Tìm ID chuẩn cho ID người dùng nhập (CSV, thêm tay):
+// chấp nhận ID cũ và không phân biệt hoa/thường.
+function resolveCardId(id) {
+    if (cardMap[id]) return id;
+    if (idMigration[id]) return idMigration[id];
+    return cardIdLower[id.toLowerCase()] || id;
 }
 
 // ============================================
@@ -259,6 +318,7 @@ function changeQty(id, delta) {
 function clearCollection() {
     if (!confirm('Bạn có chắc muốn xóa toàn bộ bộ sưu tập?')) return;
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.setItem(ID_VERSION_KEY, String(ID_VERSION));
     renderCollection();
     renderStats();
 }
@@ -379,7 +439,7 @@ function handleImport() {
                 return;
             }
 
-            const id = fields[0].trim();
+            const id = resolveCardId(fields[0].trim());
             const qty = parseInt(fields[1].trim()) || 1;
 
             if (!id) {
@@ -439,7 +499,7 @@ function parseCSVLine(line) {
 // MANUAL ADD
 // ============================================
 function handleManualAdd() {
-    const id = document.getElementById('manual-id').value.trim();
+    const id = resolveCardId(document.getElementById('manual-id').value.trim());
     const qty = parseInt(document.getElementById('manual-qty').value) || 1;
     if (!id) return alert('Nhập Card ID');
 

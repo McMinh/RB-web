@@ -19,7 +19,8 @@ function variantId(card) {
     const base = baseOf(card.id);
     if (/\(Signature\)\s*$/i.test(card.name)) return `${base}*`;
     if (/\(Overnumbered\)\s*$/i.test(card.name)) return base;
-    if (/\(Metal\)\s*$/i.test(card.name)) return `${base}M`;
+    // Bản Metal in cùng mã với bản thường → thêm -M để phân biệt
+    if (/\(Metal\)\s*$/i.test(card.name)) return `${card.id}-M`;
     return card.id;
 }
 
@@ -50,6 +51,7 @@ function dedupeCards(cards) {
 
     // Bước 2: Các bản in khác nhau nhưng trùng ID
     // (Signature / Overnumbered / Metal) → gán ID theo loại bản in.
+    // Signature/Overnumbered thường đã khác nhau nhờ dấu * trong mã in.
     for (const group of groupById(kept).values()) {
         if (group.length === 1) continue;
         for (const card of group) {

@@ -499,7 +499,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-228*",
+    "id": "UNL-228",
     "name": "Pyke - Bloodharbor Ripper (Overnumbered)",
     "type": "Legend",
     "supertype": "",
@@ -893,7 +893,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-178A",
+    "id": "UNL-178a",
     "name": "Poppy - Defender of the Meek (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -941,7 +941,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-176A",
+    "id": "UNL-176a",
     "name": "Vi - Peacekeeper (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -1029,7 +1029,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-199",
+    "id": "SFD-199-P",
     "name": "Ezreal - Prodigal Explorer (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -1051,7 +1051,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-185",
+    "id": "SFD-185-P",
     "name": "Draven - Glorious Executioner (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -1073,7 +1073,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-197",
+    "id": "SFD-197-P",
     "name": "Azir - Emperor of the Sands (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -1135,7 +1135,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-143A",
+    "id": "UNL-143a",
     "name": "Kha'Zix - Mutating Horror (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -1201,7 +1201,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-024A",
+    "id": "UNL-024a",
     "name": "Rengar - Unseen (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -1269,7 +1269,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-205",
+    "id": "SFD-205-P",
     "name": "Fiora - Grand Duelist (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -1463,7 +1463,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-179A",
+    "id": "UNL-179a",
     "name": "Rift Herald (Alternate Art)",
     "type": "Unit",
     "supertype": "",
@@ -1684,7 +1684,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-228",
+    "id": "UNL-228*",
     "name": "Pyke - Bloodharbor Ripper (Signature)",
     "type": "Legend",
     "supertype": "",
@@ -1728,7 +1728,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-079A",
+    "id": "UNL-079a",
     "name": "Diana - Lunari (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -1817,7 +1817,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-086",
+    "id": "SFD-086-P",
     "name": "World Atlas",
     "type": "Gear",
     "supertype": "",
@@ -1839,7 +1839,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-203",
+    "id": "SFD-203-P",
     "name": "Sivir - Battle Mistress (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -1861,7 +1861,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-181",
+    "id": "SFD-181-P",
     "name": "Rumble - Mechanized Menace (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -1883,7 +1883,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-187",
+    "id": "SFD-187-P",
     "name": "Rek'sai - Void Burrower (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -1905,7 +1905,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-189",
+    "id": "SFD-189-P",
     "name": "Ornn - Fire Below the Mountain (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -1927,7 +1927,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-183M",
+    "id": "SFD-183-P",
     "name": "Lucian - Purifier (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -1949,7 +1949,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-193M",
+    "id": "SFD-193-P",
     "name": "Jax - Grandmaster At Arms (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -1971,7 +1971,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-195",
+    "id": "SFD-195-P",
     "name": "Irelia - Blade Dancer (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -2015,7 +2015,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "PR-246B",
+    "id": "OGN-246b-P",
     "name": "Viktor - Leader",
     "type": "Unit",
     "supertype": "Champion",
@@ -2251,7 +2251,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-011",
+    "id": "OGS-011-P",
     "name": "Flash",
     "type": "Spell",
     "supertype": "",
@@ -2399,7 +2399,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-082A",
+    "id": "UNL-082a",
     "name": "Lillia - Fae Fawn (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -2469,7 +2469,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-055A",
+    "id": "UNL-055a",
     "name": "Vex - Mocking (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -2493,7 +2493,7 @@
     "isAlternateArt": true
   },
   {
-    "id": "OPP-039",
+    "id": "UNL-039-P",
     "name": "Soul Sword",
     "type": "Gear",
     "supertype": "",
@@ -2515,7 +2515,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-120",
+    "id": "UNL-120-P",
     "name": "Rengar - Trophy Hunter",
     "type": "Unit",
     "supertype": "Champion",
@@ -2539,7 +2539,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-056",
+    "id": "UNL-056-P",
     "name": "Yuumi - Magical Cat",
     "type": "Unit",
     "supertype": "Champion",
@@ -2564,7 +2564,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-178",
+    "id": "UNL-178-P",
     "name": "Poppy - Defender of the Meek",
     "type": "Unit",
     "supertype": "Champion",
@@ -2588,7 +2588,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-168",
+    "id": "UNL-168-P",
     "name": "Undying Loyalty",
     "type": "Spell",
     "supertype": "",
@@ -2608,7 +2608,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-160",
+    "id": "UNL-160-P",
     "name": "Ultrasoft Poro",
     "type": "Unit",
     "supertype": "",
@@ -2631,7 +2631,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-156-694620",
+    "id": "UNL-156-P",
     "name": "Loyal Poro",
     "type": "Unit",
     "supertype": "",
@@ -2654,7 +2654,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-107",
+    "id": "UNL-107-P",
     "name": "Stare Down",
     "type": "Spell",
     "supertype": "",
@@ -2674,7 +2674,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-100",
+    "id": "UNL-100-P",
     "name": "Voracious Gromp",
     "type": "Unit",
     "supertype": "",
@@ -2696,7 +2696,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-093",
+    "id": "UNL-093-P",
     "name": "Dragonsoul Sage",
     "type": "Unit",
     "supertype": "",
@@ -2718,7 +2718,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-047",
+    "id": "UNL-047-P",
     "name": "Mosstomper",
     "type": "Unit",
     "supertype": "",
@@ -2741,7 +2741,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-036",
+    "id": "UNL-036-P",
     "name": "Mutated Mouser",
     "type": "Unit",
     "supertype": "",
@@ -2788,7 +2788,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-137-694613",
+    "id": "UNL-137-P",
     "name": "Sinister Poro",
     "type": "Unit",
     "supertype": "",
@@ -2811,7 +2811,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-127",
+    "id": "UNL-127-P",
     "name": "Mister Root",
     "type": "Unit",
     "supertype": "",
@@ -2834,7 +2834,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-125",
+    "id": "UNL-125-P",
     "name": "Lunar Boon",
     "type": "Spell",
     "supertype": "",
@@ -2854,7 +2854,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-075",
+    "id": "UNL-075-P",
     "name": "Gustwalker",
     "type": "Unit",
     "supertype": "",
@@ -2877,7 +2877,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-065",
+    "id": "UNL-065-P",
     "name": "Icevale Archer",
     "type": "Unit",
     "supertype": "",
@@ -2899,7 +2899,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-061",
+    "id": "UNL-061-P",
     "name": "Downstage Dramatics",
     "type": "Spell",
     "supertype": "",
@@ -2919,7 +2919,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-016",
+    "id": "UNL-016-P",
     "name": "Scorchclaw",
     "type": "Unit",
     "supertype": "",
@@ -2942,7 +2942,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-009-694606",
+    "id": "UNL-009-P",
     "name": "Upstage Comedy",
     "type": "Spell",
     "supertype": "",
@@ -2962,7 +2962,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-001-694605",
+    "id": "UNL-001-P",
     "name": "Arena Kingpin",
     "type": "Unit",
     "supertype": "",
@@ -2985,7 +2985,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-169",
+    "id": "UNL-169-P",
     "name": "Ashe - Focused",
     "type": "Unit",
     "supertype": "Champion",
@@ -3843,7 +3843,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-150A",
+    "id": "UNL-150a",
     "name": "Vex - Apathetic (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -3979,7 +3979,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "PR-202",
+    "id": "OGN-202-P-678052",
     "name": "Jinx - Rebel",
     "type": "Unit",
     "supertype": "Champion",
@@ -4002,7 +4002,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-259",
+    "id": "OGN-259-P",
     "name": "Yasuo - Unforgiven",
     "type": "Legend",
     "supertype": "Champion",
@@ -4024,7 +4024,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-261",
+    "id": "OGN-261-P",
     "name": "Leona - Radiant Dawn",
     "type": "Legend",
     "supertype": "",
@@ -4046,7 +4046,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-265",
+    "id": "OGN-265-P",
     "name": "Viktor - Herald of the Arcane",
     "type": "Legend",
     "supertype": "",
@@ -4068,7 +4068,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-267",
+    "id": "OGN-267-P",
     "name": "Miss Fortune - Bounty Hunter",
     "type": "Legend",
     "supertype": "Champion",
@@ -4090,7 +4090,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-263",
+    "id": "OGN-263-P",
     "name": "Teemo - Swift Scout",
     "type": "Legend",
     "supertype": "",
@@ -4112,7 +4112,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-269",
+    "id": "OGN-269-P",
     "name": "Sett - The Boss",
     "type": "Legend",
     "supertype": "",
@@ -4134,7 +4134,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-078",
+    "id": "OGN-078-P",
     "name": "Lee Sin - Ascetic",
     "type": "Unit",
     "supertype": "Champion",
@@ -4157,7 +4157,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-202",
+    "id": "OGN-202-P",
     "name": "Jinx - Rebel",
     "type": "Unit",
     "supertype": "Champion",
@@ -4180,7 +4180,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-246",
+    "id": "OGN-246-P",
     "name": "Viktor - Leader",
     "type": "Unit",
     "supertype": "Champion",
@@ -4203,7 +4203,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "PR-246A",
+    "id": "OGN-246a-P",
     "name": "Viktor - Leader",
     "type": "Unit",
     "supertype": "Champion",
@@ -4226,7 +4226,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "PR-036A",
+    "id": "OGN-036a-P",
     "name": "Vi - Destructive",
     "type": "Unit",
     "supertype": "Champion",
@@ -4248,7 +4248,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-255",
+    "id": "OGN-255-P",
     "name": "Ahri - Nine-Tailed Fox",
     "type": "Legend",
     "supertype": "Champion",
@@ -4270,7 +4270,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "PR-111A",
+    "id": "OGN-111a-P",
     "name": "Heimerdinger - Inventor",
     "type": "Unit",
     "supertype": "Champion",
@@ -4294,7 +4294,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "PR-068A",
+    "id": "OGN-068a-P",
     "name": "Caitlyn - Patrolling",
     "type": "Unit",
     "supertype": "Champion",
@@ -4317,7 +4317,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "PR-159A",
+    "id": "OGN-159a-P",
     "name": "Warwick - Hunter",
     "type": "Unit",
     "supertype": "Champion",
@@ -4341,7 +4341,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "PR-276A",
+    "id": "OGN-276a-P",
     "name": "Aspirant's Climb",
     "type": "Battlefield",
     "supertype": "",
@@ -4361,7 +4361,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "PR-293A",
+    "id": "OGN-293a-P",
     "name": "The Grand Plaza",
     "type": "Battlefield",
     "supertype": "",
@@ -4381,7 +4381,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "PR-278A",
+    "id": "OGN-278a-P",
     "name": "Bandle Tree",
     "type": "Battlefield",
     "supertype": "",
@@ -4401,7 +4401,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "PR-263A",
+    "id": "OGN-263a-P",
     "name": "Teemo - Swift Scout (Alternate Art)",
     "type": "Legend",
     "supertype": "",
@@ -4423,7 +4423,7 @@
     "isAlternateArt": true
   },
   {
-    "id": "PR-197",
+    "id": "OGN-197-P",
     "name": "Teemo - Scout",
     "type": "Unit",
     "supertype": "Champion",
@@ -4447,7 +4447,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "PR-066",
+    "id": "OGN-066-P",
     "name": "Ahri - Alluring (Launch Exclusive)",
     "type": "Unit",
     "supertype": "Champion",
@@ -4492,7 +4492,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-126B",
+    "id": "OGN-126b-P",
     "name": "Body Rune",
     "type": "Rune",
     "supertype": "Basic",
@@ -4512,7 +4512,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-137",
+    "id": "OGN-137-P",
     "name": "Stormclaw Ursine",
     "type": "Unit",
     "supertype": "",
@@ -4534,7 +4534,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-001",
+    "id": "OGN-001-P",
     "name": "Blazing Scorcher",
     "type": "Unit",
     "supertype": "",
@@ -4557,7 +4557,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-135",
+    "id": "OGN-135-P",
     "name": "Pakaa Cub",
     "type": "Unit",
     "supertype": "",
@@ -4580,7 +4580,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-218",
+    "id": "OGN-218-P",
     "name": "Vanguard Captain",
     "type": "Unit",
     "supertype": "",
@@ -4603,7 +4603,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-083",
+    "id": "OGN-083-P",
     "name": "Consult the Past",
     "type": "Spell",
     "supertype": "",
@@ -4623,7 +4623,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-128",
+    "id": "OGN-128-P",
     "name": "Challenge",
     "type": "Spell",
     "supertype": "",
@@ -4643,7 +4643,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-229",
+    "id": "OGN-229-P",
     "name": "Vengeance",
     "type": "Spell",
     "supertype": "",
@@ -4663,7 +4663,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-013",
+    "id": "OGN-013-P",
     "name": "Pouty Poro",
     "type": "Unit",
     "supertype": "",
@@ -4685,7 +4685,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-052",
+    "id": "OGN-052-P",
     "name": "Stalwart Poro",
     "type": "Unit",
     "supertype": "",
@@ -4707,7 +4707,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-183",
+    "id": "OGN-183-P",
     "name": "Stacked Deck",
     "type": "Spell",
     "supertype": "",
@@ -4727,7 +4727,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-166B",
+    "id": "OGN-166b-P",
     "name": "Chaos Rune",
     "type": "Rune",
     "supertype": "Basic",
@@ -4769,7 +4769,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-042B",
+    "id": "OGN-042b-P",
     "name": "Calm Rune",
     "type": "Rune",
     "supertype": "Basic",
@@ -4789,7 +4789,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-214B",
+    "id": "OGN-214b-P",
     "name": "Order Rune",
     "type": "Rune",
     "supertype": "Basic",
@@ -4809,7 +4809,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-007B",
+    "id": "OGN-007b-P",
     "name": "Fury Rune",
     "type": "Rune",
     "supertype": "Basic",
@@ -4829,7 +4829,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-089B",
+    "id": "OGN-089b-P",
     "name": "Mind Rune",
     "type": "Rune",
     "supertype": "Basic",
@@ -4849,7 +4849,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-197B",
+    "id": "OGN-197b-P",
     "name": "Teemo - Scout (GG EZ)",
     "type": "Unit",
     "supertype": "Champion",
@@ -4873,7 +4873,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-249",
+    "id": "OGN-249-P",
     "name": "Volibear - Relentless Storm",
     "type": "Legend",
     "supertype": "Champion",
@@ -4895,7 +4895,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-247",
+    "id": "OGN-247-P",
     "name": "Kai'Sa - Daughter of the Void",
     "type": "Legend",
     "supertype": "Champion",
@@ -4917,7 +4917,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-253",
+    "id": "OGN-253-P",
     "name": "Darius - Hand of Noxus",
     "type": "Legend",
     "supertype": "",
@@ -4939,7 +4939,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-251",
+    "id": "OGN-251-P",
     "name": "Jinx - Loose Cannon",
     "type": "Legend",
     "supertype": "",
@@ -4961,7 +4961,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-257",
+    "id": "OGN-257-P",
     "name": "Lee Sin - Blind Monk",
     "type": "Legend",
     "supertype": "",
@@ -4983,7 +4983,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-058A",
+    "id": "UNL-058a",
     "name": "Lillia - Protector of Dreams (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -5072,7 +5072,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-090A",
+    "id": "UNL-090a",
     "name": "LeBlanc - Everywhere At Once (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -5115,7 +5115,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-051A",
+    "id": "UNL-051a",
     "name": "Ivern - Nurturer (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -5138,7 +5138,7 @@
     "isAlternateArt": true
   },
   {
-    "id": "UNL-087A",
+    "id": "UNL-087a",
     "name": "Blue Sentinel (Alternate Art)",
     "type": "Unit",
     "supertype": "",
@@ -5246,7 +5246,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-113A",
+    "id": "UNL-113a",
     "name": "Master Yi - Tempered (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -5291,7 +5291,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-030A",
+    "id": "UNL-030a",
     "name": "Vi - Hotheaded (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -5741,7 +5741,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-092",
+    "id": "OGN-092-P",
     "name": "Riptide Rex",
     "type": "Unit",
     "supertype": "",
@@ -5830,7 +5830,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-145A",
+    "id": "UNL-145a",
     "name": "Pyke - Returned (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -5938,7 +5938,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-119A",
+    "id": "UNL-119a",
     "name": "Kha'Zix - Evolving Hunter (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -5984,7 +5984,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-167",
+    "id": "SFD-167-P",
     "name": "Unsung Hero",
     "type": "Unit",
     "supertype": "",
@@ -6089,7 +6089,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "JDG-111",
+    "id": "OGN-111-P",
     "name": "Heimerdinger - Inventor",
     "type": "Unit",
     "supertype": "Champion",
@@ -6113,7 +6113,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-201",
+    "id": "SFD-201-P",
     "name": "Renata Glasc - Chem-Baroness (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -6135,7 +6135,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-118A",
+    "id": "SFD-118a-P",
     "name": "Boneshiver",
     "type": "Gear",
     "supertype": "",
@@ -6157,7 +6157,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-153",
+    "id": "SFD-153-P",
     "name": "Eye of the Herald",
     "type": "Gear",
     "supertype": "",
@@ -6179,7 +6179,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-013-680441",
+    "id": "OGS-013-P",
     "name": "Garen - Commander",
     "type": "Unit",
     "supertype": "Champion",
@@ -6203,7 +6203,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-014",
+    "id": "OGS-014-P",
     "name": "Lux - Crownguard",
     "type": "Unit",
     "supertype": "Champion",
@@ -6225,7 +6225,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-156",
+    "id": "SFD-156-P",
     "name": "Laurent Duelist",
     "type": "Unit",
     "supertype": "",
@@ -6269,7 +6269,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-124",
+    "id": "SFD-124-P",
     "name": "Doran's Ring",
     "type": "Gear",
     "supertype": "",
@@ -6291,7 +6291,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-010",
+    "id": "OGS-010-P",
     "name": "Annie - Stubborn",
     "type": "Unit",
     "supertype": "Champion",
@@ -6314,7 +6314,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-137-680411",
+    "id": "SFD-137-P",
     "name": "Harpoon Squad",
     "type": "Unit",
     "supertype": "",
@@ -6337,7 +6337,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-130",
+    "id": "SFD-130-P",
     "name": "Treasure Hunter",
     "type": "Unit",
     "supertype": "",
@@ -6359,7 +6359,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-095",
+    "id": "SFD-095-P",
     "name": "Doran's Blade",
     "type": "Gear",
     "supertype": "",
@@ -6381,7 +6381,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-009-680376",
+    "id": "OGS-009-P",
     "name": "Master Yi - Honed",
     "type": "Unit",
     "supertype": "Champion",
@@ -6404,7 +6404,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-101",
+    "id": "SFD-101-P",
     "name": "Fae Dragon",
     "type": "Unit",
     "supertype": "",
@@ -6428,7 +6428,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-007-680360",
+    "id": "OGS-007-P",
     "name": "Garen - Rugged",
     "type": "Unit",
     "supertype": "Champion",
@@ -6452,7 +6452,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-098",
+    "id": "SFD-098-P",
     "name": "Sea Monkey",
     "type": "Unit",
     "supertype": "",
@@ -6475,7 +6475,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-064",
+    "id": "SFD-064-P",
     "name": "Cloth Armor",
     "type": "Gear",
     "supertype": "",
@@ -6684,7 +6684,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-028A",
+    "id": "UNL-028a",
     "name": "Pyke - Dockside Butcher (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -6730,7 +6730,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-006",
+    "id": "OGS-006-P",
     "name": "Lux - Illuminated",
     "type": "Unit",
     "supertype": "Champion",
@@ -6900,7 +6900,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-118A",
+    "id": "UNL-118a",
     "name": "Elder Dragon (Alternate Art)",
     "type": "Unit",
     "supertype": "",
@@ -6964,7 +6964,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-249M",
+    "id": "OGN-249-P-M",
     "name": "Volibear - Relentless Storm (Metal)",
     "type": "Legend",
     "supertype": "Champion",
@@ -6986,7 +6986,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-017M",
+    "id": "OGS-017-P-M",
     "name": "Annie - Dark Child (Metal)",
     "type": "Legend",
     "supertype": "Champion",
@@ -7008,7 +7008,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-269M",
+    "id": "OGN-269-P-M",
     "name": "Sett - The Boss (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -7030,7 +7030,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-267M",
+    "id": "OGN-267-P-M",
     "name": "Miss Fortune - Bounty Hunter (Metal)",
     "type": "Legend",
     "supertype": "Champion",
@@ -7052,7 +7052,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-265M",
+    "id": "OGN-265-P-M",
     "name": "Viktor - Herald of the Arcane (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -7074,7 +7074,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-263M",
+    "id": "OGN-263-P-M",
     "name": "Teemo - Swift Scout (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -7096,7 +7096,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-261M",
+    "id": "OGN-261-P-M",
     "name": "Leona - Radiant Dawn (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -7118,7 +7118,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-259M",
+    "id": "OGN-259-P-M",
     "name": "Yasuo - Unforgiven (Metal)",
     "type": "Legend",
     "supertype": "Champion",
@@ -7140,7 +7140,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-257M",
+    "id": "OGN-257-P-M",
     "name": "Lee Sin - Blind Monk (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -7162,7 +7162,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-255M",
+    "id": "OGN-255-P-M",
     "name": "Ahri - Nine-Tailed Fox (Metal)",
     "type": "Legend",
     "supertype": "Champion",
@@ -7184,7 +7184,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-253M",
+    "id": "OGN-253-P-M",
     "name": "Darius - Hand of Noxus (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -7206,7 +7206,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-251M",
+    "id": "OGN-251-P-M",
     "name": "Jinx - Loose Cannon (Metal)",
     "type": "Legend",
     "supertype": "",
@@ -7228,7 +7228,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-019M",
+    "id": "OGS-019-P-M",
     "name": "Master Yi - Wuju Bladesman (Metal)",
     "type": "Legend",
     "supertype": "Champion",
@@ -7250,7 +7250,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-247M",
+    "id": "OGN-247-P-M",
     "name": "Kai'Sa - Daughter of the Void (Metal)",
     "type": "Legend",
     "supertype": "Champion",
@@ -7272,7 +7272,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-067",
+    "id": "OGN-067-P",
     "name": "Blitzcrank - Impassive",
     "type": "Unit",
     "supertype": "Champion",
@@ -7296,7 +7296,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-034",
+    "id": "OGN-034-P",
     "name": "Tryndamere - Barbarian",
     "type": "Unit",
     "supertype": "Champion",
@@ -7319,7 +7319,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-193",
+    "id": "OGN-193-P",
     "name": "Miss Fortune - Buccaneer",
     "type": "Unit",
     "supertype": "Champion",
@@ -7343,7 +7343,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-103",
+    "id": "OGN-103-P",
     "name": "Ravenbloom Student",
     "type": "Unit",
     "supertype": "",
@@ -7365,7 +7365,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-024",
+    "id": "OGN-024-P",
     "name": "Void Seeker",
     "type": "Spell",
     "supertype": "",
@@ -7385,7 +7385,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-058",
+    "id": "OGN-058-P",
     "name": "Discipline",
     "type": "Spell",
     "supertype": "",
@@ -7405,7 +7405,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-055",
+    "id": "OGN-055-P",
     "name": "Wielder of Water",
     "type": "Unit",
     "supertype": "",
@@ -7427,7 +7427,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-177",
+    "id": "OGN-177-P",
     "name": "Stealthy Pursuer",
     "type": "Unit",
     "supertype": "",
@@ -7449,7 +7449,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-210",
+    "id": "OGN-210-P",
     "name": "Daring Poro",
     "type": "Unit",
     "supertype": "",
@@ -7471,7 +7471,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-024-680270",
+    "id": "OGS-024-P",
     "name": "Decisive Strike",
     "type": "Spell",
     "supertype": "Signature",
@@ -7493,7 +7493,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-076",
+    "id": "SFD-076-P",
     "name": "Production Surge",
     "type": "Spell",
     "supertype": "",
@@ -7513,7 +7513,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-067-680334",
+    "id": "SFD-067-P",
     "name": "Frostcoat Cub",
     "type": "Unit",
     "supertype": "",
@@ -7536,7 +7536,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-033",
+    "id": "SFD-033-P",
     "name": "Doran's Shield",
     "type": "Gear",
     "supertype": "",
@@ -7558,7 +7558,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-004",
+    "id": "OGS-004-P",
     "name": "Master Yi - Meditative",
     "type": "Unit",
     "supertype": "Champion",
@@ -7581,7 +7581,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-048",
+    "id": "SFD-048-P",
     "name": "Stellacorn Herder",
     "type": "Unit",
     "supertype": "",
@@ -7603,7 +7603,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-037",
+    "id": "SFD-037-P",
     "name": "Navori Scout",
     "type": "Unit",
     "supertype": "",
@@ -7626,7 +7626,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-009",
+    "id": "SFD-009-P",
     "name": "Serrated Dirk",
     "type": "Gear",
     "supertype": "",
@@ -7648,7 +7648,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-001-680296",
+    "id": "OGS-001-P",
     "name": "Annie - Fiery",
     "type": "Unit",
     "supertype": "Champion",
@@ -7671,7 +7671,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-007",
+    "id": "SFD-007-P",
     "name": "Gem Jammer",
     "type": "Unit",
     "supertype": "",
@@ -7694,7 +7694,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-013-680282",
+    "id": "SFD-013-P",
     "name": "Blast Corps Cadet",
     "type": "Unit",
     "supertype": "",
@@ -7716,7 +7716,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-084",
+    "id": "SFD-084-P",
     "name": "Jayce - Man of Progress",
     "type": "Unit",
     "supertype": "Champion",
@@ -7739,7 +7739,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-023",
+    "id": "OGS-023-P",
     "name": "Garen - Might of Demacia",
     "type": "Legend",
     "supertype": "Champion",
@@ -7761,7 +7761,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-022",
+    "id": "OGS-022-P",
     "name": "Final Spark",
     "type": "Spell",
     "supertype": "Signature",
@@ -7783,7 +7783,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-021",
+    "id": "OGS-021-P",
     "name": "Lux - Lady of Luminosity",
     "type": "Legend",
     "supertype": "Champion",
@@ -7805,7 +7805,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-020",
+    "id": "OGS-020-P",
     "name": "Highlander",
     "type": "Spell",
     "supertype": "Signature",
@@ -7827,7 +7827,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-019",
+    "id": "OGS-019-P",
     "name": "Master Yi - Wuju Bladesman",
     "type": "Legend",
     "supertype": "Champion",
@@ -7849,7 +7849,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-018",
+    "id": "OGS-018-P",
     "name": "Tibbers",
     "type": "Unit",
     "supertype": "Signature",
@@ -7871,7 +7871,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-017",
+    "id": "OGS-017-P",
     "name": "Annie - Dark Child",
     "type": "Legend",
     "supertype": "Champion",
@@ -7893,7 +7893,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-116",
+    "id": "SFD-116-P",
     "name": "Yone - Blademaster",
     "type": "Unit",
     "supertype": "Champion",
@@ -7917,7 +7917,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-023M",
+    "id": "OGS-023-P-M",
     "name": "Garen - Might of Demacia (Metal)",
     "type": "Legend",
     "supertype": "Champion",
@@ -7939,7 +7939,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-021M",
+    "id": "OGS-021-P-M",
     "name": "Lux - Lady of Luminosity (Metal)",
     "type": "Legend",
     "supertype": "Champion",
@@ -8048,7 +8048,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-042A",
+    "id": "VEN-042a",
     "name": "Shen, Scourge of Shadows (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -8093,7 +8093,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-138A",
+    "id": "VEN-138a",
     "name": "Shen, Leader of the Kinkou Order (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -8380,7 +8380,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-019A",
+    "id": "VEN-019a",
     "name": "Renekton, Rage Fueled (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -8596,7 +8596,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-112A",
+    "id": "VEN-112a",
     "name": "Zed, Without a Sound (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -8641,7 +8641,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-023A",
+    "id": "VEN-023a",
     "name": "Zed, From the Shadows (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -9011,7 +9011,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-110A",
+    "id": "VEN-110a",
     "name": "Mel, Defiant Soul (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -9297,7 +9297,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-135A",
+    "id": "VEN-135a",
     "name": "Kennen, Keeper of Balance (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -9387,7 +9387,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-088A",
+    "id": "VEN-088a",
     "name": "Jayce, Hammer in Hand (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -9432,7 +9432,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-068A",
+    "id": "VEN-068a",
     "name": "Jayce, Brilliant Inventor (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -9754,7 +9754,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-063A",
+    "id": "VEN-063a",
     "name": "Nasus, Guardian of Knowledge (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -9801,7 +9801,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-046A",
+    "id": "VEN-046a",
     "name": "Nasus, Ascended (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -9934,7 +9934,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-069A",
+    "id": "VEN-069a",
     "name": "Mel, Newly Awakened (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -10983,7 +10983,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-084A",
+    "id": "VEN-084a",
     "name": "Ambessa, The Wolf",
     "type": "Unit",
     "supertype": "Champion",
@@ -11134,7 +11134,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-092A",
+    "id": "VEN-092a",
     "name": "Renekton, Brute",
     "type": "Unit",
     "supertype": "Champion",
@@ -11612,7 +11612,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-113A",
+    "id": "VEN-113a",
     "name": "Kennen, Storm of Shuriken",
     "type": "Unit",
     "supertype": "Champion",
@@ -11930,7 +11930,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "JDG-087",
+    "id": "UNL-087-P",
     "name": "Blue Sentinel",
     "type": "Unit",
     "supertype": "",
@@ -11952,7 +11952,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "JDG-059",
+    "id": "SFD-059-P",
     "name": "Svellsongur",
     "type": "Gear",
     "supertype": "",
@@ -11974,7 +11974,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-058-705530",
+    "id": "UNL-058-P",
     "name": "Lillia - Protector of Dreams",
     "type": "Unit",
     "supertype": "Champion",
@@ -11998,7 +11998,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OPP-086-705529",
+    "id": "UNL-086-P",
     "name": "Zilean - Time Mage",
     "type": "Unit",
     "supertype": "Champion",
@@ -12386,7 +12386,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-136A",
+    "id": "VEN-136a",
     "name": "Ambessa, Respected and Feared (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -12454,7 +12454,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-038A",
+    "id": "VEN-038a",
     "name": "Akali, Silent (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -12499,7 +12499,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "VEN-021A",
+    "id": "VEN-021a",
     "name": "Akali, Deadly Weapon (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -13026,7 +13026,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-214A",
+    "id": "OGN-214a",
     "name": "Order Rune (Alternate Art)",
     "type": "Rune",
     "supertype": "Basic",
@@ -13497,7 +13497,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-205A",
+    "id": "OGN-205a",
     "name": "Yasuo - Windrider (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -13580,7 +13580,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-243A",
+    "id": "OGN-243a",
     "name": "Darius - Executioner (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -13671,7 +13671,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-240A",
+    "id": "OGN-240a",
     "name": "Sett - Kingpin (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -13739,7 +13739,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-238A",
+    "id": "OGN-238a",
     "name": "Leona - Determined (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -14442,7 +14442,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-166A",
+    "id": "OGN-166a",
     "name": "Chaos Rune (Alternate Art)",
     "type": "Rune",
     "supertype": "Basic",
@@ -14568,7 +14568,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-202A",
+    "id": "OGN-202a",
     "name": "Jinx - Rebel (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -14699,7 +14699,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-197A",
+    "id": "OGN-197a",
     "name": "Teemo - Scout (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -14815,7 +14815,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-193A",
+    "id": "OGN-193a",
     "name": "Miss Fortune - Buccaneer (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -15845,7 +15845,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-119A",
+    "id": "OGN-119a",
     "name": "Ahri - Inquisitive (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -15868,7 +15868,7 @@
     "isAlternateArt": true
   },
   {
-    "id": "OGN-117A",
+    "id": "OGN-117a",
     "name": "Viktor - Innovator (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -16485,7 +16485,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-246A",
+    "id": "OGN-246a",
     "name": "Viktor - Leader (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -16728,7 +16728,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-164A",
+    "id": "OGN-164a",
     "name": "Sett - Brawler (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -17396,7 +17396,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-042A",
+    "id": "OGN-042a",
     "name": "Calm Rune (Alternate Art)",
     "type": "Rune",
     "supertype": "Basic",
@@ -17499,7 +17499,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-079A",
+    "id": "OGN-079a",
     "name": "Leona - Zealot (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -17545,7 +17545,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-078A",
+    "id": "OGN-078a",
     "name": "Lee Sin - Ascetic (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -17611,7 +17611,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-076A",
+    "id": "OGN-076a",
     "name": "Yasuo - Remorseful (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -17703,7 +17703,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-041A",
+    "id": "OGN-041a",
     "name": "Volibear - Furious (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -17855,7 +17855,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-066A",
+    "id": "OGN-066a",
     "name": "Ahri - Alluring (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -18288,7 +18288,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-007A",
+    "id": "OGN-007a",
     "name": "Fury Rune (Alternate Art)",
     "type": "Rune",
     "supertype": "Basic",
@@ -18498,7 +18498,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-039A",
+    "id": "OGN-039a",
     "name": "Kai'Sa - Survivor (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -18724,7 +18724,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-030A",
+    "id": "OGN-030a",
     "name": "Jinx - Demolitionist (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -18813,7 +18813,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-027A",
+    "id": "OGN-027a",
     "name": "Darius - Trifarian (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -19348,7 +19348,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-126A",
+    "id": "OGN-126a",
     "name": "Body Rune (Alternate Art)",
     "type": "Rune",
     "supertype": "Basic",
@@ -19473,7 +19473,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-162A",
+    "id": "OGN-162a",
     "name": "Miss Fortune - Captain (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -19587,7 +19587,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-158A",
+    "id": "OGN-158a",
     "name": "Volibear - Imposing (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -19759,7 +19759,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-151A",
+    "id": "OGN-151a",
     "name": "Lee Sin - Centered (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -20210,7 +20210,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-089A",
+    "id": "OGN-089a",
     "name": "Mind Rune (Alternate Art)",
     "type": "Rune",
     "supertype": "Basic",
@@ -20440,7 +20440,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-121A",
+    "id": "OGN-121a",
     "name": "Teemo - Strategist (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -20662,7 +20662,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "OGN-112A",
+    "id": "OGN-112a",
     "name": "Kai'Sa - Evolutionary (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -21186,7 +21186,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-149A",
+    "id": "SFD-149a",
     "name": "Ezreal - Prodigy (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -21384,7 +21384,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-088A",
+    "id": "SFD-088a",
     "name": "Renata Glasc - Mastermind (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -21620,7 +21620,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-026A",
+    "id": "SFD-026a",
     "name": "Rumble - Hotheaded (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -22105,7 +22105,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-029A",
+    "id": "SFD-029a",
     "name": "Rek'Sai - Breacher (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -22148,7 +22148,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-028A",
+    "id": "SFD-028a",
     "name": "Lucian - Gunslinger (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -22172,7 +22172,7 @@
     "isAlternateArt": true
   },
   {
-    "id": "SFD-143A",
+    "id": "SFD-143a",
     "name": "Sivir - Mercenary (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -22240,7 +22240,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-110A",
+    "id": "SFD-110a",
     "name": "Fiora - Peerless (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -22308,7 +22308,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-089A",
+    "id": "SFD-089a",
     "name": "Rumble - Scrapper (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -23013,7 +23013,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-089A",
+    "id": "UNL-089a",
     "name": "Jhin - Meticulous Killer (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -23210,7 +23210,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-120A",
+    "id": "UNL-120a",
     "name": "Rengar - Trophy Hunter (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -23325,7 +23325,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-147A",
+    "id": "UNL-147a",
     "name": "Baron Nashor (Alternate Art)",
     "type": "Unit",
     "supertype": "",
@@ -23636,7 +23636,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-177A",
+    "id": "UNL-177a",
     "name": "Ivern - Friend to All (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -23705,7 +23705,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-149A",
+    "id": "UNL-149a",
     "name": "Diana - No Longer Human (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -23795,7 +23795,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "UNL-060A",
+    "id": "UNL-060a",
     "name": "Vilemaw (Alternate Art)",
     "type": "Unit",
     "supertype": "",
@@ -23818,7 +23818,7 @@
     "isAlternateArt": true
   },
   {
-    "id": "UNL-059A",
+    "id": "UNL-059a",
     "name": "Master Yi - Unstoppable (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -23841,7 +23841,7 @@
     "isAlternateArt": true
   },
   {
-    "id": "UNL-022A",
+    "id": "UNL-022a",
     "name": "Jhin - Murderous Artist (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -25456,7 +25456,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-119A",
+    "id": "SFD-119a",
     "name": "Jax - Unrelenting (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -26444,7 +26444,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-141A",
+    "id": "SFD-141a",
     "name": "Irelia - Graceful (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -26512,7 +26512,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-113A",
+    "id": "SFD-113a",
     "name": "Lucian - Merciless (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -26578,7 +26578,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-057A",
+    "id": "SFD-057a",
     "name": "Irelia - Fervent (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -26624,7 +26624,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-020A",
+    "id": "SFD-020a",
     "name": "Draven - Vanquisher (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -27002,7 +27002,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-120A",
+    "id": "SFD-120a",
     "name": "Sivir - Ambitious (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -27068,7 +27068,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-171A",
+    "id": "SFD-171a",
     "name": "Renata Glasc - Industrialist (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -27091,7 +27091,7 @@
     "isAlternateArt": true
   },
   {
-    "id": "SFD-177A",
+    "id": "SFD-177a",
     "name": "Azir - Sovereign (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -27274,7 +27274,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-085A",
+    "id": "SFD-085a",
     "name": "Ornn - Forge God (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -27343,7 +27343,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-082A",
+    "id": "SFD-082a",
     "name": "Ezreal - Dashing (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -28209,7 +28209,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-180A",
+    "id": "SFD-180a",
     "name": "Fiora - Worthy (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -28255,7 +28255,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-170A",
+    "id": "SFD-170a",
     "name": "Rek'Sai - Swarm Queen (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -28323,7 +28323,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-148A",
+    "id": "SFD-148a",
     "name": "Draven - Audacious (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -28505,7 +28505,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-058A",
+    "id": "SFD-058a",
     "name": "Ornn - Blacksmith (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -28574,7 +28574,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-054A",
+    "id": "SFD-054a",
     "name": "Jax - Unmatched (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",
@@ -28644,7 +28644,7 @@
     "isAlternateArt": false
   },
   {
-    "id": "SFD-050A",
+    "id": "SFD-050a",
     "name": "Azir - Ascendant (Alternate Art)",
     "type": "Unit",
     "supertype": "Champion",

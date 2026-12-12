@@ -36,3 +36,17 @@ Dữ liệu thẻ (`data/cards.json`) lấy từ [Riftcodex API](https://riftcod
 - **Chạy trên máy:** `node scripts/fetch-cards.js`
 
 Script sẽ dừng và không ghi đè file nếu API lỗi hoặc số thẻ giảm bất thường.
+
+## 🏷️ ID thẻ
+
+ID thẻ là mã in trên thẻ (bỏ phần tổng số sau dấu `/`):
+
+| Loại | Ví dụ |
+|---|---|
+| Thẻ thường | `UNL-121` |
+| Alternate art | `UNL-116a` |
+| Signature | `UNL-229*` |
+| Promo (in chữ P) | `OGN-183-P` |
+| Bản Metal trùng mã với bản thường | `OGN-259-P-M` |
+
+Import CSV và ô "Thêm thủ công" chấp nhận cả ID cũ và không phân biệt hoa/thường. Bộ sưu tập lưu theo ID cũ được tự chuyển sang ID mới một lần (bảng chuyển đổi: `data/id-migration.json`).
