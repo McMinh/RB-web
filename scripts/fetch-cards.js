@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const https = require('https');
+const { dedupeCards } = require('./dedupe-cards');
 
 const API_BASE = 'https://api.riftcodex.com/cards';
 const OUTPUT_PATH = path.join(__dirname, '..', 'data', 'cards.json');
@@ -163,7 +164,11 @@ function normalizeCard(raw) {
         
         // Chuẩn hóa
         console.log('🔀 Đang chuẩn hóa dữ liệu...');
-        const cards = rawCards.map(normalizeCard);
+        const normalized = rawCards.map(normalizeCard);
+
+        // Đảm bảo ID không trùng
+        const { cards, dropped, renamed } = dedupeCards(normalized);
+        console.log(`   Bỏ ${dropped} bản ghi trùng, đổi ${renamed} ID trùng`);
         
         // Ghi file
         fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
