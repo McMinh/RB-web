@@ -59,6 +59,11 @@ button {
     cursor: pointer;
 }
 
+/* Thuộc tính hidden luôn thắng (vd: .btn đặt display: inline-flex) */
+[hidden] {
+    display: none !important;
+}
+
 :focus-visible {
     outline: 2px solid var(--gold);
     outline-offset: 2px;
