@@ -2,7 +2,9 @@
 // RIFTBOUND COLLECTION MANAGER
 // ============================================
 
-const STORAGE_KEY = 'riftbound_collection';
+const STORAGE_KEY = 'riftbound_collection';            // id -> số lượng bản thường
+const FOIL_KEY = 'riftbound_collection_foil';           // id -> số lượng bản foil (chỉ Common/Uncommon)
+const FOIL_RARITIES = ['Common', 'Uncommon'];
 let cardDatabase = [];  // Toàn bộ database thẻ
 let cardMap = {};       // id -> card object
 let idMigration = {};   // ID cũ -> ID mới (mã in trên thẻ)
@@ -110,6 +112,31 @@ function saveCollection(collection) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(collection));
 }
 
+function loadFoil() {
+    const raw = localStorage.getItem(FOIL_KEY);
+    return raw ? JSON.parse(raw) : {};
+}
+
+function saveFoil(foil) {
+    localStorage.setItem(FOIL_KEY, JSON.stringify(foil));
+}
+
+// Chỉ thẻ Common và Uncommon có bản foil riêng (Rare trở lên vốn đã là foil)
+function canFoil(id) {
+    return FOIL_RARITIES.includes(cardMap[id]?.rarity);
+}
+
+// Mọi thẻ đang có, gộp bản thường và foil: [{ id, reg, foil, qty, card }]
+function ownedEntries() {
+    const reg = loadCollection();
+    const foil = loadFoil();
+    const ids = new Set([...Object.keys(reg), ...Object.keys(foil)]);
+    return [...ids].map(id => {
+        const r = reg[id] || 0, f = foil[id] || 0;
+        return { id, reg: r, foil: f, qty: r + f, card: cardMap[id] || null };
+    });
+}
+
 // ============================================
 // TABS
 // ============================================
@@ -165,22 +192,18 @@ function setupEventListeners() {
 // RENDER COLLECTION
 // ============================================
 function renderCollection() {
-    const collection = loadCollection();
+    const owned = ownedEntries();
     const filter = document.getElementById('filter-collection').value.toLowerCase();
     const sortBy = document.getElementById('sort-collection').value;
     const container = document.getElementById('collection-list');
     const statsBar = document.getElementById('collection-stats');
 
     // Tổng số thẻ trên header (không phụ thuộc bộ lọc)
-    const allQty = Object.values(collection).reduce((s, q) => s + q, 0);
+    const allQty = owned.reduce((s, e) => s + e.qty, 0);
     document.getElementById('header-count').innerHTML =
-        `<strong>${allQty}</strong> thẻ · <strong>${Object.keys(collection).length}</strong> loại`;
+        `<strong>${allQty}</strong> thẻ · <strong>${owned.length}</strong> loại`;
 
-    let entries = Object.entries(collection).map(([id, qty]) => ({
-        id,
-        qty,
-        card: cardMap[id] || null
-    }));
+    let entries = owned;
 
     // Filter
     if (filter) {
@@ -210,6 +233,7 @@ function renderCollection() {
 
     // Stats
     const totalQty = entries.reduce((s, e) => s + e.qty, 0);
+    const foilQty = entries.reduce((s, e) => s + e.foil, 0);
     const uniqueCount = entries.length;
     statsBar.innerHTML = `
         <div class="stat-item">
@@ -220,6 +244,10 @@ function renderCollection() {
             <span class="stat-label">Tổng số thẻ</span>
             <span class="stat-value">${totalQty}</span>
         </div>
+        ${foilQty ? `<div class="stat-item">
+            <span class="stat-label">Foil ✨</span>
+            <span class="stat-value">${foilQty}</span>
+        </div>` : ''}
     `;
 
     // Render
@@ -230,14 +258,15 @@ function renderCollection() {
         return;
     }
 
-    container.innerHTML = entries.map(e => cardHTML(e.card, e.qty, e.id)).join('');
+    container.innerHTML = entries.map(e => cardHTML(e.card, e.id, e.reg, e.foil)).join('');
     // Sự kiện click được xử lý tập trung ở cuối file (event delegation)
 }
 
 // ============================================
 // HTML CHO 1 CARD
 // ============================================
-function cardHTML(card, qty, id) {
+function cardHTML(card, id, reg, foil) {
+    const qty = reg + foil;
     const name = card?.name || id;
     const domain = card?.domain || '';
     const rarity = card?.rarity || '';
@@ -265,24 +294,19 @@ function cardHTML(card, qty, id) {
                 onerror="this.parentElement.innerHTML='<div class=\\'card-image-placeholder\\'>🃏</div>'">`
         : `<div class="card-image-placeholder">🃏</div>`;
 
-    // Nút hành động (to, dễ bấm trên điện thoại)
-    const safeId = escapeHTML(id);
-    const actionsHTML = qty > 0
-        ? `<div class="card-actions">
-                <button data-action="dec" data-id="${safeId}" class="qty-btn" aria-label="Giảm">−</button>
-                <span class="qty-display">${qty}</span>
-                <button data-action="inc" data-id="${safeId}" class="qty-btn" aria-label="Tăng">+</button>
-                <button data-action="del" data-id="${safeId}" class="qty-btn btn-del" aria-label="Xóa">🗑️</button>
+    const actionsHTML = qtyControls(id, reg, foil, false);
+    const badges = qty > 0
+        ? `<div class="card-badges">
+                <div class="card-qty-badge">${qty}</div>
+                ${foil > 0 ? `<div class="card-foil-badge" title="Foil">✨${foil}</div>` : ''}
             </div>`
-        : `<div class="card-actions">
-                <button data-action="inc" data-id="${safeId}" class="btn-add">＋ Thêm</button>
-            </div>`;
+        : '';
 
     return `
         <div class="card-item" data-card-id="${escapeHTML(id)}">
             <div class="card-image">
                 ${imageHTML}
-                ${qty > 0 ? `<div class="card-qty-badge">${qty}</div>` : ''}
+                ${badges}
             </div>
             <div class="card-body">
                 <div class="card-name" title="${escapeHTML(name)}">${escapeHTML(name)}</div>
@@ -295,25 +319,72 @@ function cardHTML(card, qty, id) {
 }
 
 // ============================================
-// THAY ĐỔI SỐ LƯỢNG
+// NÚT THÊM/BỚT (to, dễ bấm trên điện thoại)
+// Thẻ Common/Uncommon có 2 hàng: bản thường và bản foil.
 // ============================================
-function changeQty(id, delta) {
+function qtyControls(id, reg, foil, inModal) {
+    const safeId = escapeHTML(id);
+    const qty = reg + foil;
+    const delBtn = `<button data-action="del" data-id="${safeId}" class="qty-btn btn-del" aria-label="Xóa">🗑️${inModal ? ' Xóa hết' : ''}</button>`;
+
+    if (!canFoil(id)) {
+        if (qty === 0) {
+            return `<div class="card-actions">
+                <button data-action="inc" data-id="${safeId}" class="btn-add">＋ ${inModal ? 'Thêm vào bộ sưu tập' : 'Thêm'}</button>
+            </div>`;
+        }
+        // Thẻ không có foil riêng: gộp mọi số lượng vào bản thường
+        return `<div class="card-actions">
+                <button data-action="dec" data-id="${safeId}" class="qty-btn" aria-label="Giảm">−</button>
+                <span class="qty-display">${qty}</span>
+                <button data-action="inc" data-id="${safeId}" class="qty-btn" aria-label="Tăng">+</button>
+                ${delBtn}
+            </div>`;
+    }
+
+    // Chưa có: chọn thêm bản thường hay bản foil
+    if (qty === 0) {
+        return `<div class="card-actions">
+                <button data-action="inc" data-id="${safeId}" class="btn-add">＋ Thường</button>
+                <button data-action="inc" data-foil="1" data-id="${safeId}" class="btn-add btn-add-foil">＋ Foil ✨</button>
+            </div>`;
+    }
+
+    const row = (label, n, isFoil) => `
+            <div class="card-actions variant-row${isFoil ? ' is-foil' : ''}">
+                <span class="variant-label">${label}</span>
+                <button data-action="dec" ${isFoil ? 'data-foil="1"' : ''} data-id="${safeId}" class="qty-btn" aria-label="Giảm ${label}">−</button>
+                <span class="qty-display">${n}</span>
+                <button data-action="inc" ${isFoil ? 'data-foil="1"' : ''} data-id="${safeId}" class="qty-btn" aria-label="Tăng ${label}">+</button>
+            </div>`;
+    return `<div class="variant-rows">
+            ${row('Thường', reg, false)}
+            ${row('✨ Foil', foil, true)}
+            ${inModal ? `<div class="card-actions">${delBtn}</div>` : ''}
+        </div>`;
+}
+
+// ============================================
+// THAY ĐỔI SỐ LƯỢNG
+// foil = true: đổi số bản foil; ngược lại đổi bản thường.
+// delta = -9999: xóa thẻ khỏi bộ sưu tập (cả bản thường và foil).
+// ============================================
+function changeQty(id, delta, foil = false) {
     const collection = loadCollection();
+    const foilColl = loadFoil();
 
     if (delta === -9999) {
-        // Xóa hoàn toàn
         delete collection[id];
+        delete foilColl[id];
     } else {
-        // Thêm hoặc bớt
-        let newQty = (collection[id] || 0) + delta;
-        if (newQty <= 0) {
-            delete collection[id];
-        } else {
-            collection[id] = newQty;
-        }
+        const target = foil ? foilColl : collection;
+        const newQty = (target[id] || 0) + delta;
+        if (newQty <= 0) delete target[id];
+        else target[id] = newQty;
     }
-    
+
     saveCollection(collection);
+    saveFoil(foilColl);
     renderAll();
 }
 
@@ -329,6 +400,7 @@ function renderAll() {
 function clearCollection() {
     if (!confirm('Bạn có chắc muốn xóa toàn bộ bộ sưu tập?')) return;
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(FOIL_KEY);
     localStorage.setItem(ID_VERSION_KEY, String(ID_VERSION));
     renderAll();
 }
@@ -337,22 +409,22 @@ function clearCollection() {
 // EXPORT
 // ============================================
 function exportJSON() {
-    const collection = loadCollection();
-    const data = Object.entries(collection).map(([id, qty]) => ({
-        id, qty, card: cardMap[id] || null
+    // qty = bản thường, foil = bản foil
+    const data = ownedEntries().map(e => ({
+        id: e.id, qty: e.reg, foil: e.foil, card: e.card
     }));
     downloadFile(JSON.stringify(data, null, 2), 'collection.json', 'application/json');
 }
 
 function exportCSV() {
-    const collection = loadCollection();
-    const lines = ['card_id,quantity,name,domain,rarity'];
-    for (const [id, qty] of Object.entries(collection)) {
-        const c = cardMap[id];
-        const name = c?.name || '';
+    // quantity = bản thường, foil_quantity = bản foil
+    const lines = ['card_id,quantity,foil_quantity,name,domain,rarity'];
+    for (const e of ownedEntries()) {
+        const c = e.card;
+        const name = (c?.name || '').replace(/"/g, '""');
         const domain = c?.domain || '';
         const rarity = c?.rarity || '';
-        lines.push(`${id},${qty},"${name}",${domain},${rarity}`);
+        lines.push(`${e.id},${e.reg},${e.foil},"${name}",${domain},${rarity}`);
     }
     downloadFile(lines.join('\n'), 'collection.csv', 'text/csv;charset=utf-8');
 }
@@ -384,6 +456,7 @@ function renderSearchResults() {
 
     // Lấy bộ sưu tập để check số lượng thực tế
     const collection = loadCollection();
+    const foilColl = loadFoil();
 
     const results = cardDatabase.filter(c => {
         if (q && !c.name.toLowerCase().includes(q) && !c.id.toLowerCase().includes(q)) return false;
@@ -403,7 +476,7 @@ function renderSearchResults() {
     // Chỉ hiện từng phần để trang không bị lag
     const display = results.slice(0, searchLimit);
     countEl.textContent = `Hiện ${display.length} / ${results.length} thẻ`;
-    container.innerHTML = display.map(c => cardHTML(c, collection[c.id] || 0, c.id)).join('');
+    container.innerHTML = display.map(c => cardHTML(c, c.id, collection[c.id] || 0, foilColl[c.id] || 0)).join('');
 
     const left = results.length - display.length;
     moreBtn.hidden = left <= 0;
@@ -432,9 +505,11 @@ function handleImport() {
 
         const lines = text.split(/\r?\n/).filter(l => l.trim());
         let collection = replace ? {} : loadCollection();
+        let foilColl = replace ? {} : loadFoil();
 
         let imported = 0, totalQty = 0, errors = 0;
         let logLines = [];
+        let foilCol = -1;   // cột số bản foil, nếu header có (foil_quantity / foil)
 
         lines.forEach((line, idx) => {
             line = line.trim();
@@ -442,8 +517,9 @@ function handleImport() {
 
             // Bỏ header
             if (idx === 0) {
-                const first = line.split(',')[0].trim().toLowerCase();
-                if (['card_id', 'id', 'cardid', 'mã thẻ'].includes(first)) {
+                const header = parseCSVLine(line).map(h => h.trim().toLowerCase());
+                if (['card_id', 'id', 'cardid', 'mã thẻ'].includes(header[0])) {
+                    foilCol = header.findIndex(h => ['foil_quantity', 'foil_qty', 'foil'].includes(h));
                     logLines.push('⏭️  Bỏ qua header');
                     return;
                 }
@@ -457,7 +533,10 @@ function handleImport() {
             }
 
             const id = resolveCardId(fields[0].trim());
-            const qty = parseInt(fields[1].trim()) || 1;
+            const foilQty = foilCol >= 0 ? (parseInt(fields[foilCol]) || 0) : 0;
+            // Có cột foil thì quantity có thể là 0 (chỉ có bản foil)
+            let qty = parseInt(fields[1].trim());
+            if (isNaN(qty)) qty = foilCol >= 0 ? 0 : 1;
 
             if (!id) {
                 errors++;
@@ -465,13 +544,18 @@ function handleImport() {
                 return;
             }
 
-            collection[id] = (collection[id] || 0) + qty;
+            // Thẻ không phải Common/Uncommon: tính foil vào bản thường
+            let reg = qty, foil = foilQty;
+            if (foil && !canFoil(id)) { reg += foil; foil = 0; }
+            if (reg > 0) collection[id] = (collection[id] || 0) + reg;
+            if (foil > 0) foilColl[id] = (foilColl[id] || 0) + foil;
             imported++;
-            totalQty += qty;
-            logLines.push(`✅ ${id} × ${qty}`);
+            totalQty += reg + foil;
+            logLines.push(`✅ ${id} × ${reg}${foil ? ` + ${foil} foil ✨` : ''}`);
         });
 
         saveCollection(collection);
+        saveFoil(foilColl);
         renderAll();
 
         logLines.push('');
@@ -519,9 +603,11 @@ function handleManualAdd() {
     const qty = parseInt(document.getElementById('manual-qty').value) || 1;
     if (!id) return alert('Nhập Card ID');
 
-    const collection = loadCollection();
-    collection[id] = (collection[id] || 0) + qty;
-    saveCollection(collection);
+    // Bản foil chỉ áp dụng cho Common/Uncommon
+    const foil = document.getElementById('manual-foil').checked && canFoil(id);
+    const target = foil ? loadFoil() : loadCollection();
+    target[id] = (target[id] || 0) + qty;
+    if (foil) saveFoil(target); else saveCollection(target);
     renderAll();
 
     document.getElementById('manual-id').value = '';
@@ -532,9 +618,9 @@ function handleManualAdd() {
 // DOWNLOAD TEMPLATE
 // ============================================
 function downloadTemplate() {
-    const csv = `card_id,quantity,note
-UNL-060,1,Ví dụ
-OGN-001,2,Ví dụ
+    const csv = `card_id,quantity,foil_quantity,note
+UNL-060,1,0,Ví dụ
+OGN-001,2,1,"Ví dụ: 2 bản thường, 1 bản foil"
 `;
     downloadFile(csv, 'template.csv', 'text/csv;charset=utf-8');
 }
@@ -543,10 +629,11 @@ OGN-001,2,Ví dụ
 // STATS
 // ============================================
 function renderStats() {
-    const collection = loadCollection();
     const container = document.getElementById('stats-content');
 
-    const entries = Object.entries(collection);
+    const owned = ownedEntries();
+    const entries = owned.map(e => [e.id, e.qty]);
+    const foilTotal = owned.reduce((s, e) => s + e.foil, 0);
     if (entries.length === 0) {
         container.innerHTML = `<div class="empty">Chưa có dữ liệu.</div>`;
         return;
@@ -574,6 +661,7 @@ function renderStats() {
                 <div class="stat-item"><span class="stat-label">Tổng thẻ</span><span class="stat-value">${total}</span></div>
                 <div class="stat-item"><span class="stat-label">Loại thẻ</span><span class="stat-value">${entries.length}</span></div>
                 <div class="stat-item"><span class="stat-label">Không rõ</span><span class="stat-value">${unknown}</span></div>
+                <div class="stat-item"><span class="stat-label">Foil ✨</span><span class="stat-value">${foilTotal}</span></div>
             </div>
         </div>
 
@@ -727,22 +815,13 @@ function openImageModal(cardId) {
     tagsEl.innerHTML = tags.join('');
 
     // Nút hành động trong modal
-    const collection = loadCollection();
-    const qty = collection[cardId] || 0;
-
-    const safeId = escapeHTML(cardId);
-    actionsEl.innerHTML = qty > 0
-        ? `<p class="modal-owned">Đang có: ${qty} thẻ</p>
-            <div class="card-actions">
-                <button data-action="dec" data-id="${safeId}" class="qty-btn" aria-label="Giảm">−</button>
-                <span class="qty-display">${qty}</span>
-                <button data-action="inc" data-id="${safeId}" class="qty-btn" aria-label="Tăng">+</button>
-                <button data-action="del" data-id="${safeId}" class="qty-btn btn-del">🗑️ Xóa hết</button>
-            </div>`
-        : `<p class="modal-owned muted">Chưa có trong bộ sưu tập</p>
-            <div class="card-actions">
-                <button data-action="inc" data-id="${safeId}" class="btn-add">＋ Thêm vào bộ sưu tập</button>
-            </div>`;
+    const reg = loadCollection()[cardId] || 0;
+    const foil = loadFoil()[cardId] || 0;
+    const qty = reg + foil;
+    const owned = qty === 0
+        ? `<p class="modal-owned muted">Chưa có trong bộ sưu tập</p>`
+        : `<p class="modal-owned">Đang có: ${qty} thẻ${canFoil(cardId) ? ` (${reg} thường, ${foil} foil ✨)` : ''}</p>`;
+    actionsEl.innerHTML = owned + qtyControls(cardId, reg, foil, true);
 
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -788,8 +867,9 @@ document.addEventListener('click', function(e) {
         const id = btn.dataset.id;
         const action = btn.dataset.action;
 
-        if (action === 'inc') changeQty(id, 1);
-        else if (action === 'dec') changeQty(id, -1);
+        const foil = btn.dataset.foil === '1';
+        if (action === 'inc') changeQty(id, 1, foil);
+        else if (action === 'dec') changeQty(id, -1, foil);
         else if (action === 'del') {
             if (confirm(`Xóa thẻ ${id} khỏi bộ sưu tập?`)) changeQty(id, -9999);
         }
