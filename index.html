@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#12101f">
     <title>Riftbound Collection Manager</title>
     <!-- Đổi số ?v= mỗi khi sửa style.css hoặc app.js, để trình duyệt tải bản mới thay vì dùng bản cũ đã lưu -->
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
     <header class="app-header">
@@ -81,7 +81,7 @@
         <section id="tab-import" class="tab-content">
             <div class="panel">
                 <h2>📥 Import từ CSV</h2>
-                <p>File CSV cần có cột <code>card_id</code> và <code>quantity</code>. Hỗ trợ UTF-8.</p>
+                <p>File CSV cần có cột <code>card_id</code> và <code>quantity</code>, thêm cột <code>foil_quantity</code> nếu có bản foil. Hỗ trợ UTF-8.</p>
                 <div class="form-stack">
                     <input type="file" id="csv-file" class="field" accept=".csv">
                     <label class="check">
@@ -99,6 +99,9 @@
                     <input type="number" id="manual-qty" class="field field-qty" value="1" min="1" inputmode="numeric">
                     <button id="manual-add" class="btn">Thêm</button>
                 </div>
+                <label class="check">
+                    <input type="checkbox" id="manual-foil"> Bản foil ✨ (chỉ Common/Uncommon)
+                </label>
             </div>
 
             <div class="panel">
@@ -131,6 +134,6 @@
         </div>
     </div>
 
-    <script src="app.js?v=3"></script>
+    <script src="app.js?v=4"></script>
 </body>
 </html>
