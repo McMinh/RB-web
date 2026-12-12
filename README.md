@@ -29,13 +29,13 @@ https://mcminh.github.io/RB-web/
 
 ## 🔄 Cập nhật dữ liệu thẻ
 
-Dữ liệu thẻ (`data/cards.json`) lấy từ [Riftcodex API](https://riftcodex.com).
+Dữ liệu thẻ (`data/cards.json`) lấy từ [thư viện thẻ chính thức của Riot](https://playriftbound.com/en-us/card-gallery/). Thư viện này không có thẻ promo.
 
-- **Tự động:** GitHub Action `Cập nhật dữ liệu thẻ` chạy mỗi thứ Hai, tải lại toàn bộ thẻ và mở pull request nếu có thẻ mới (vd: khi Riftcodex thêm set mới). Cần bật **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
+- **Tự động:** GitHub Action `Cập nhật dữ liệu thẻ` chạy mỗi thứ Hai (và ngay khi script thay đổi), tải lại toàn bộ thẻ và mở pull request nếu có thẻ mới. Cần bật **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
 - **Chạy tay trên GitHub:** tab **Actions** → **Cập nhật dữ liệu thẻ** → **Run workflow**.
 - **Chạy trên máy:** `node scripts/fetch-cards.js`
 
-Script sẽ dừng và không ghi đè file nếu API lỗi hoặc số thẻ giảm bất thường.
+Script sẽ dừng và không ghi đè file nếu tải lỗi hoặc số thẻ giảm bất thường.
 
 ## 🏷️ ID thẻ
 
@@ -46,7 +46,6 @@ ID thẻ là mã in trên thẻ (bỏ phần tổng số sau dấu `/`):
 | Thẻ thường | `UNL-121` |
 | Alternate art | `UNL-116a` |
 | Signature | `UNL-229*` |
-| Promo (in chữ P) | `OGN-183-P` |
-| Bản Metal trùng mã với bản thường | `OGN-259-P-M` |
+| Token / Rune / Starter | `UNL-T01`, `RAD-R01a`, `VEN-SP1` |
 
 Import CSV và ô "Thêm thủ công" chấp nhận cả ID cũ và không phân biệt hoa/thường. Bộ sưu tập lưu theo ID cũ được tự chuyển sang ID mới một lần (bảng chuyển đổi: `data/id-migration.json`).

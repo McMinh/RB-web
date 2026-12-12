@@ -1,5 +1,6 @@
-# Tự động tải lại dữ liệu thẻ từ Riftcodex mỗi tuần.
-# Khi có thay đổi (vd: Riftcodex thêm set Radiance), workflow mở một
+# Tự động tải lại dữ liệu thẻ từ thư viện thẻ chính thức của Riot mỗi tuần
+# (https://playriftbound.com/en-us/card-gallery/).
+# Khi có thay đổi (vd: Riot thêm set mới), workflow mở một
 # pull request "Cập nhật dữ liệu thẻ" để bạn xem rồi merge.
 # Cần bật: Settings → Actions → General → Workflow permissions →
 #   "Allow GitHub Actions to create and approve pull requests".
@@ -10,6 +11,12 @@ on:
   schedule:
     - cron: '0 2 * * 1'   # 2:00 UTC thứ Hai hằng tuần (9:00 sáng giờ Việt Nam)
   workflow_dispatch:
+  # Chạy ngay khi script tải dữ liệu thay đổi trên main
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/update-cards.yml'
 
 permissions:
   contents: write
@@ -29,7 +36,7 @@ jobs:
         with:
           node-version: 20
 
-      - name: Tải dữ liệu thẻ từ Riftcodex
+      - name: Tải dữ liệu thẻ từ thư viện chính thức
         run: node scripts/fetch-cards.js
 
       - name: Mở hoặc cập nhật pull request nếu dữ liệu thay đổi
@@ -42,7 +49,7 @@ jobs:
             exit 0
           fi
           count=$(node -e "console.log(require('./data/cards.json').length)")
-          title="Cập nhật dữ liệu thẻ từ Riftcodex ($count thẻ)"
+          title="Cập nhật dữ liệu thẻ từ thư viện chính thức ($count thẻ)"
           git config user.name "github-actions[bot]"
           git config user.email "41898499+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
