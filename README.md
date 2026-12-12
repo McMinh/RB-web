@@ -13,6 +13,7 @@ https://mcminh.github.io/RB-web/
 - 📥 Import từ CSV (Excel)
 - 📤 Export ra JSON/CSV
 - 📊 Thống kê theo domain, rarity, type
+- 🗂️ Deck builder: lưu nhiều deck, kiểm tra luật xây deck, đánh dấu thẻ còn thiếu, nhập/xuất danh sách dạng text
 - 💾 Lưu trữ cục bộ (LocalStorage)
 
 ## 🛠️ Công nghệ
