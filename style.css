@@ -556,11 +556,13 @@ input[type="file"].field {
 .tag.domain-Chaos { background: #9b59f633; color: #c49bff; }
 .tag.domain-Colorless { background: #95a5a633; color: #bdc3c7; }
 
-.tag.rarity-Common { background: #95a5a633; color: #bdc3c7; }
-.tag.rarity-Uncommon { background: #27ae6033; color: #2ecc71; }
-.tag.rarity-Rare { background: #3498db33; color: #3498db; }
-.tag.rarity-Epic { background: #9b59b633; color: #a29bfe; }
-.tag.rarity-Showcase { background: #f39c1233; color: #f39c12; }
+/* Màu Rarity theo viên đá trên thẻ: Common trắng ngọc trai (tròn), Uncommon xanh lá (tam giác),
+   Rare hồng (vuông), Epic cam (ngũ giác), Showcase vàng (lục giác, màu chưa chắc chắn) */
+.tag.rarity-Common { background: #e6e2f033; color: #ece8f6; }
+.tag.rarity-Uncommon { background: #2ecc7133; color: #5be08f; }
+.tag.rarity-Rare { background: #ff5fa833; color: #ff8cc2; }
+.tag.rarity-Epic { background: #ff8a2a33; color: #ffa45c; }
+.tag.rarity-Showcase { background: #ffd65c33; color: #ffe07a; }
 
 /* Nút +/− : cao 40px, đủ to để bấm bằng ngón tay */
 .card-actions {
