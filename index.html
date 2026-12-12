@@ -2,50 +2,52 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#12101f">
     <title>Riftbound Collection Manager</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<!-- Modal xem ảnh lớn -->
-<div id="image-modal" class="modal">
-    <span class="modal-close">&times;</span>
-    <div class="modal-inner">
-        <img class="modal-content" id="modal-img" alt="">
-        <div class="modal-info">
-            <h2 id="modal-title"></h2>
-            <p id="modal-id"></p>
-            <div id="modal-tags"></div>
-            <div id="modal-actions"></div>
-        </div>
-    </div>
-</div>
 <body>
-    <header>
-        <h1>⚔️ Riftbound Collection</h1>
-        <p class="subtitle">Quản lý bộ sưu tập thẻ Riftbound TCG của bạn</p>
+    <header class="app-header">
+        <div class="brand">
+            <span class="brand-icon" aria-hidden="true">⚔️</span>
+            <div>
+                <h1>Riftbound Collection</h1>
+                <p class="subtitle">Quản lý bộ sưu tập thẻ Riftbound TCG của bạn</p>
+            </div>
+        </div>
+        <div id="header-count" class="header-count" aria-live="polite"></div>
     </header>
 
-    <nav class="tabs">
-        <button class="tab active" data-tab="collection">📚 Bộ sưu tập</button>
-        <button class="tab" data-tab="search">🔍 Tìm thẻ</button>
-        <button class="tab" data-tab="import">📥 Import</button>
-        <button class="tab" data-tab="stats">📊 Thống kê</button>
+    <!-- Thanh tab: nằm trên cùng ở máy tính, dưới đáy màn hình ở điện thoại -->
+    <nav class="tabs" aria-label="Chuyển tab">
+        <button class="tab active" data-tab="collection"><span class="tab-icon">📚</span><span class="tab-label">Bộ sưu tập</span></button>
+        <button class="tab" data-tab="search"><span class="tab-icon">🔍</span><span class="tab-label">Tìm thẻ</span></button>
+        <button class="tab" data-tab="import"><span class="tab-icon">📥</span><span class="tab-label">Import</span></button>
+        <button class="tab" data-tab="stats"><span class="tab-icon">📊</span><span class="tab-label">Thống kê</span></button>
     </nav>
 
     <main>
         <!-- TAB: BỘ SƯU TẬP -->
         <section id="tab-collection" class="tab-content active">
             <div class="toolbar">
-                <input type="text" id="filter-collection" placeholder="Lọc theo tên...">
-                <select id="sort-collection">
-                    <option value="name">Sắp xếp: Tên</option>
-                    <option value="quantity">Sắp xếp: Số lượng</option>
-                    <option value="domain">Sắp xếp: Domain</option>
-                    <option value="rarity">Sắp xếp: Rarity</option>
-                </select>
-                <button id="export-json" class="btn">💾 Export JSON</button>
-                <button id="export-csv" class="btn">📄 Export CSV</button>
-                <button id="clear-collection" class="btn btn-danger">🗑️ Xóa hết</button>
+                <input type="search" id="filter-collection" class="field field-search" placeholder="Lọc theo tên hoặc mã thẻ..." autocomplete="off">
+                <div class="toolbar-row">
+                    <select id="sort-collection" class="field">
+                        <option value="name">Sắp xếp: Tên</option>
+                        <option value="quantity">Sắp xếp: Số lượng</option>
+                        <option value="domain">Sắp xếp: Domain</option>
+                        <option value="rarity">Sắp xếp: Rarity</option>
+                    </select>
+                    <details class="menu">
+                        <summary class="btn btn-ghost" aria-label="Thêm thao tác">⋯ <span class="menu-label">Thao tác</span></summary>
+                        <div class="menu-list">
+                            <button id="export-json" class="menu-item">💾 Export JSON</button>
+                            <button id="export-csv" class="menu-item">📄 Export CSV</button>
+                            <button id="clear-collection" class="menu-item menu-danger">🗑️ Xóa hết</button>
+                        </div>
+                    </details>
+                </div>
             </div>
             <div id="collection-stats" class="stats-bar"></div>
             <div id="collection-list" class="card-grid"></div>
@@ -54,41 +56,53 @@
         <!-- TAB: TÌM THẺ -->
         <section id="tab-search" class="tab-content">
             <div class="toolbar">
-                <input type="text" id="search-input" placeholder="Tìm theo tên thẻ...">
-                <select id="filter-domain">
-    <option value="">Tất cả Domain</option>
-</select>
-
-<select id="filter-rarity">
-    <option value="">Tất cả Rarity</option>
-</select>
+                <input type="search" id="search-input" class="field field-search" placeholder="Tìm theo tên hoặc mã thẻ..." autocomplete="off">
+                <div class="toolbar-row filters">
+                    <select id="filter-set" class="field">
+                        <option value="">Set: tất cả</option>
+                    </select>
+                    <select id="filter-domain" class="field">
+                        <option value="">Domain: tất cả</option>
+                    </select>
+                    <select id="filter-rarity" class="field">
+                        <option value="">Rarity: tất cả</option>
+                    </select>
+                </div>
             </div>
+            <p id="search-count" class="result-count"></p>
             <div id="search-results" class="card-grid"></div>
+            <div class="load-more-wrap">
+                <button id="load-more" class="btn btn-ghost" hidden>Xem thêm</button>
+            </div>
         </section>
 
         <!-- TAB: IMPORT -->
         <section id="tab-import" class="tab-content">
-            <div class="import-section">
+            <div class="panel">
                 <h2>📥 Import từ CSV</h2>
                 <p>File CSV cần có cột <code>card_id</code> và <code>quantity</code>. Hỗ trợ UTF-8.</p>
-                <input type="file" id="csv-file" accept=".csv">
-                <label>
-                    <input type="checkbox" id="import-replace"> Thay thế bộ sưu tập hiện có
-                </label>
-                <button id="import-btn" class="btn">Import</button>
+                <div class="form-stack">
+                    <input type="file" id="csv-file" class="field" accept=".csv">
+                    <label class="check">
+                        <input type="checkbox" id="import-replace"> Thay thế bộ sưu tập hiện có
+                    </label>
+                    <button id="import-btn" class="btn">Import</button>
+                </div>
                 <div id="import-log" class="log"></div>
             </div>
 
-            <div class="import-section">
+            <div class="panel">
                 <h2>✍️ Thêm thủ công</h2>
-                <input type="text" id="manual-id" placeholder="Card ID (vd: UNL-060)">
-                <input type="number" id="manual-qty" value="1" min="1">
-                <button id="manual-add" class="btn">Thêm</button>
+                <div class="form-row">
+                    <input type="text" id="manual-id" class="field" placeholder="Card ID (vd: UNL-060)" autocapitalize="characters" autocomplete="off">
+                    <input type="number" id="manual-qty" class="field field-qty" value="1" min="1" inputmode="numeric">
+                    <button id="manual-add" class="btn">Thêm</button>
+                </div>
             </div>
 
-            <div class="import-section">
+            <div class="panel">
                 <h2>📋 Tải file mẫu</h2>
-                <button id="download-template" class="btn">Tải template.csv</button>
+                <button id="download-template" class="btn btn-ghost">Tải template.csv</button>
             </div>
         </section>
 
@@ -101,6 +115,20 @@
     <footer>
         <p>Dữ liệu lưu cục bộ trên trình duyệt (LocalStorage).</p>
     </footer>
+
+    <!-- Modal xem ảnh lớn -->
+    <div id="image-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-inner">
+            <button class="modal-close" aria-label="Đóng">&times;</button>
+            <img class="modal-content" id="modal-img" alt="">
+            <div class="modal-info">
+                <h2 id="modal-title"></h2>
+                <p id="modal-id"></p>
+                <div id="modal-tags"></div>
+                <div id="modal-actions"></div>
+            </div>
+        </div>
+    </div>
 
     <script src="app.js"></script>
 </body>

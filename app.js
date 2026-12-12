@@ -120,6 +120,7 @@ function setupTabs() {
             document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
             tab.classList.add('active');
             document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+            window.scrollTo({ top: 0 });
         });
     });
 }
@@ -135,10 +136,24 @@ function setupEventListeners() {
     document.getElementById('export-csv').addEventListener('click', exportCSV);
     document.getElementById('clear-collection').addEventListener('click', clearCollection);
 
-    // Search
-    document.getElementById('search-input').addEventListener('input', renderSearchResults);
-    document.getElementById('filter-domain').addEventListener('change', renderSearchResults);
-    document.getElementById('filter-rarity').addEventListener('change', renderSearchResults);
+    // Đóng menu "Thao tác" sau khi chọn, hoặc khi bấm ra ngoài
+    const menu = document.querySelector('.menu');
+    menu.querySelectorAll('.menu-item').forEach(b =>
+        b.addEventListener('click', () => menu.removeAttribute('open')));
+    document.addEventListener('click', e => {
+        if (!e.target.closest('.menu')) menu.removeAttribute('open');
+    });
+
+    // Search: đổi bộ lọc thì quay về trang đầu
+    const newSearch = () => { searchLimit = SEARCH_PAGE; renderSearchResults(); };
+    document.getElementById('search-input').addEventListener('input', newSearch);
+    document.getElementById('filter-set').addEventListener('change', newSearch);
+    document.getElementById('filter-domain').addEventListener('change', newSearch);
+    document.getElementById('filter-rarity').addEventListener('change', newSearch);
+    document.getElementById('load-more').addEventListener('click', () => {
+        searchLimit += SEARCH_PAGE;
+        renderSearchResults();
+    });
 
     // Import
     document.getElementById('import-btn').addEventListener('click', handleImport);
@@ -155,6 +170,11 @@ function renderCollection() {
     const sortBy = document.getElementById('sort-collection').value;
     const container = document.getElementById('collection-list');
     const statsBar = document.getElementById('collection-stats');
+
+    // Tổng số thẻ trên header (không phụ thuộc bộ lọc)
+    const allQty = Object.values(collection).reduce((s, q) => s + q, 0);
+    document.getElementById('header-count').innerHTML =
+        `<strong>${allQty}</strong> thẻ · <strong>${Object.keys(collection).length}</strong> loại`;
 
     let entries = Object.entries(collection).map(([id, qty]) => ({
         id,
@@ -204,7 +224,9 @@ function renderCollection() {
 
     // Render
     if (entries.length === 0) {
-        container.innerHTML = `<div class="empty">Bộ sưu tập trống. Vào tab <strong>Import</strong> để thêm thẻ.</div>`;
+        container.innerHTML = filter
+            ? `<div class="empty">Không có thẻ nào khớp “${escapeHTML(filter)}”.</div>`
+            : `<div class="empty">Bộ sưu tập trống. Vào tab <strong>Tìm thẻ</strong> hoặc <strong>Import</strong> để thêm thẻ.</div>`;
         return;
     }
 
@@ -242,26 +264,18 @@ function cardHTML(card, qty, id) {
                 onerror="this.parentElement.innerHTML='<div class=\\'card-image-placeholder\\'>🃏</div>'">`
         : `<div class="card-image-placeholder">🃏</div>`;
 
-    // Nút hành động
-    let actionsHTML = '';
-    if (qty > 0) {
-        actionsHTML = `
-            <div class="card-actions">
-                <button data-action="dec" data-id="${escapeHTML(id)}" title="Giảm">−</button>
+    // Nút hành động (to, dễ bấm trên điện thoại)
+    const safeId = escapeHTML(id);
+    const actionsHTML = qty > 0
+        ? `<div class="card-actions">
+                <button data-action="dec" data-id="${safeId}" class="qty-btn" aria-label="Giảm">−</button>
                 <span class="qty-display">${qty}</span>
-                <button data-action="inc" data-id="${escapeHTML(id)}" title="Tăng">+</button>
-                <button data-action="del" data-id="${escapeHTML(id)}" title="Xóa" class="btn-del">🗑️</button>
-            </div>
-        `;
-    } else {
-        actionsHTML = `
-            <div class="card-actions">
-                <button data-action="inc" data-id="${escapeHTML(id)}" class="btn-add">
-                    ➕ Thêm vào bộ sưu tập
-                </button>
-            </div>
-        `;
-    }
+                <button data-action="inc" data-id="${safeId}" class="qty-btn" aria-label="Tăng">+</button>
+                <button data-action="del" data-id="${safeId}" class="qty-btn btn-del" aria-label="Xóa">🗑️</button>
+            </div>`
+        : `<div class="card-actions">
+                <button data-action="inc" data-id="${safeId}" class="btn-add">＋ Thêm</button>
+            </div>`;
 
     return `
         <div class="card-item" data-card-id="${escapeHTML(id)}">
@@ -270,7 +284,7 @@ function cardHTML(card, qty, id) {
                 ${qty > 0 ? `<div class="card-qty-badge">${qty}</div>` : ''}
             </div>
             <div class="card-body">
-                <div class="card-name">${escapeHTML(name)}</div>
+                <div class="card-name" title="${escapeHTML(name)}">${escapeHTML(name)}</div>
                 <div class="card-id">${escapeHTML(id)}</div>
                 <div class="card-meta">${tags.join('')}</div>
                 ${actionsHTML}
@@ -299,7 +313,10 @@ function changeQty(id, delta) {
     }
     
     saveCollection(collection);
-    
+    renderAll();
+}
+
+function renderAll() {
     renderCollection();
     renderSearchResults();
     renderStats();
@@ -312,8 +329,7 @@ function clearCollection() {
     if (!confirm('Bạn có chắc muốn xóa toàn bộ bộ sưu tập?')) return;
     localStorage.removeItem(STORAGE_KEY);
     localStorage.setItem(ID_VERSION_KEY, String(ID_VERSION));
-    renderCollection();
-    renderStats();
+    renderAll();
 }
 
 // ============================================
@@ -353,37 +369,44 @@ function downloadFile(content, filename, type) {
 // ============================================
 // SEARCH
 // ============================================
+const SEARCH_PAGE = 60;      // số thẻ hiện mỗi lần (bấm "Xem thêm" để hiện tiếp)
+let searchLimit = SEARCH_PAGE;
+
 function renderSearchResults() {
-    const q = document.getElementById('search-input').value.toLowerCase();
+    const q = document.getElementById('search-input').value.toLowerCase().trim();
+    const set = document.getElementById('filter-set').value;
     const domain = document.getElementById('filter-domain').value;
     const rarity = document.getElementById('filter-rarity').value;
     const container = document.getElementById('search-results');
+    const countEl = document.getElementById('search-count');
+    const moreBtn = document.getElementById('load-more');
 
     // Lấy bộ sưu tập để check số lượng thực tế
     const collection = loadCollection();
 
-    let results = cardDatabase.filter(c => {
+    const results = cardDatabase.filter(c => {
         if (q && !c.name.toLowerCase().includes(q) && !c.id.toLowerCase().includes(q)) return false;
+        if (set && c.set !== set) return false;
         if (domain && !c.domain.split('/').map(d => d.trim()).includes(domain)) return false;
         if (rarity && c.rarity !== rarity) return false;
         return true;
     });
 
     if (results.length === 0) {
+        countEl.textContent = '';
+        moreBtn.hidden = true;
         container.innerHTML = `<div class="empty">Không tìm thấy thẻ nào.</div>`;
         return;
     }
 
-    // Giới hạn 200 kết quả để tránh lag
-    const display = results.slice(0, 200);
-    
-    container.innerHTML = display.map(c => {
-        const qty = collection[c.id] || 0;
-        return cardHTML(c, qty, c.id);
-    }).join('')
-    + (results.length > 200 
-        ? `<div class="empty">... và ${results.length - 200} thẻ khác</div>` 
-        : '');
+    // Chỉ hiện từng phần để trang không bị lag
+    const display = results.slice(0, searchLimit);
+    countEl.textContent = `Hiện ${display.length} / ${results.length} thẻ`;
+    container.innerHTML = display.map(c => cardHTML(c, collection[c.id] || 0, c.id)).join('');
+
+    const left = results.length - display.length;
+    moreBtn.hidden = left <= 0;
+    moreBtn.textContent = `Xem thêm (${left} thẻ)`;
     // Sự kiện click được xử lý tập trung ở cuối file (event delegation)
 }
 
@@ -448,8 +471,7 @@ function handleImport() {
         });
 
         saveCollection(collection);
-        renderCollection();
-        renderStats();
+        renderAll();
 
         logLines.push('');
         logLines.push(`=== KẾT QUẢ ===`);
@@ -499,8 +521,7 @@ function handleManualAdd() {
     const collection = loadCollection();
     collection[id] = (collection[id] || 0) + qty;
     saveCollection(collection);
-    renderCollection();
-    renderStats();
+    renderAll();
 
     document.getElementById('manual-id').value = '';
     document.getElementById('manual-qty').value = 1;
@@ -546,7 +567,7 @@ function renderStats() {
     }
 
     container.innerHTML = `
-        <div class="import-section">
+        <div class="panel">
             <h2>Tổng quan</h2>
             <div class="stats-bar">
                 <div class="stat-item"><span class="stat-label">Tổng thẻ</span><span class="stat-value">${total}</span></div>
@@ -555,17 +576,17 @@ function renderStats() {
             </div>
         </div>
 
-        <div class="import-section">
+        <div class="panel">
             <h2>Theo Domain</h2>
             ${renderBarChart(byDomain, total)}
         </div>
 
-        <div class="import-section">
+        <div class="panel">
             <h2>Theo Rarity</h2>
             ${renderBarChart(byRarity, total)}
         </div>
 
-        <div class="import-section">
+        <div class="panel">
             <h2>Theo Type</h2>
             ${renderBarChart(byType, total)}
         </div>
@@ -577,14 +598,12 @@ function renderBarChart(data, total) {
     return entries.map(([key, val]) => {
         const pct = total ? (val / total * 100).toFixed(1) : 0;
         return `
-            <div style="margin-bottom: 10px;">
-                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+            <div class="bar-row">
+                <div class="bar-head">
                     <span>${escapeHTML(key)}</span>
                     <span>${val} (${pct}%)</span>
                 </div>
-                <div style="background: rgba(255,255,255,0.1); height: 8px; border-radius: 4px; overflow: hidden;">
-                    <div style="width: ${pct}%; height: 100%; background: linear-gradient(90deg, #667eea, #764ba2);"></div>
-                </div>
+                <div class="bar-track"><div class="bar-fill" style="width: ${pct}%"></div></div>
             </div>
         `;
     }).join('');
@@ -605,6 +624,7 @@ function escapeHTML(s) {
 function populateFilters() {
     const domains = new Set();
     const rarities = new Set();
+    const sets = [];
     
     cardDatabase.forEach(card => {
         // Domain có thể là "Fury" hoặc "Fury/Order"
@@ -614,15 +634,26 @@ function populateFilters() {
             });
         }
         if (card.rarity) rarities.add(card.rarity);
+        if (card.set && !sets.includes(card.set)) sets.push(card.set);
     });
     
     // Sắp xếp
     const domainList = [...domains].sort();
     const rarityList = [...rarities].sort();
     
+    // Fill dropdown Set (theo thứ tự trong dữ liệu)
+    const setSelect = document.getElementById('filter-set');
+    setSelect.innerHTML = '<option value="">Set: tất cả</option>';
+    sets.forEach(name => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        setSelect.appendChild(opt);
+    });
+
     // Fill dropdown Domain
     const domainSelect = document.getElementById('filter-domain');
-    domainSelect.innerHTML = '<option value="">Tất cả Domain</option>';
+    domainSelect.innerHTML = '<option value="">Domain: tất cả</option>';
     domainList.forEach(d => {
         const opt = document.createElement('option');
         opt.value = d;
@@ -632,7 +663,7 @@ function populateFilters() {
     
     // Fill dropdown Rarity
     const raritySelect = document.getElementById('filter-rarity');
-    raritySelect.innerHTML = '<option value="">Tất cả Rarity</option>';
+    raritySelect.innerHTML = '<option value="">Rarity: tất cả</option>';
     rarityList.forEach(r => {
         const opt = document.createElement('option');
         opt.value = r;
@@ -669,36 +700,27 @@ function openImageModal(cardId) {
         });
     }
     if (card.rarity) tags.push(`<span class="tag rarity-${card.rarity}">${card.rarity}</span>`);
-    if (card.type) tags.push(`<span class="tag">${card.type}</span>`);
-    if (card.set) tags.push(`<span class="tag">${card.set}</span>`);
+    if (card.type) tags.push(`<span class="tag">${escapeHTML(card.type)}</span>`);
+    if (card.set) tags.push(`<span class="tag">${escapeHTML(card.set)}</span>`);
     tagsEl.innerHTML = tags.join('');
 
     // Nút hành động trong modal
     const collection = loadCollection();
     const qty = collection[cardId] || 0;
 
-    if (qty > 0) {
-        actionsEl.innerHTML = `
-            <p style="color: #f39c12; margin-bottom: 12px; font-weight: bold;">
-                Đang có: ${qty} thẻ
-            </p>
+    const safeId = escapeHTML(cardId);
+    actionsEl.innerHTML = qty > 0
+        ? `<p class="modal-owned">Đang có: ${qty} thẻ</p>
             <div class="card-actions">
-                <button data-action="dec" data-id="${cardId}">−</button>
+                <button data-action="dec" data-id="${safeId}" class="qty-btn" aria-label="Giảm">−</button>
                 <span class="qty-display">${qty}</span>
-                <button data-action="inc" data-id="${cardId}">+</button>
-                <button data-action="del" data-id="${cardId}" class="btn-del">🗑️ Xóa hết</button>
-            </div>
-        `;
-    } else {
-        actionsEl.innerHTML = `
-            <p style="color: #888; margin-bottom: 12px;">Chưa có trong bộ sưu tập</p>
+                <button data-action="inc" data-id="${safeId}" class="qty-btn" aria-label="Tăng">+</button>
+                <button data-action="del" data-id="${safeId}" class="qty-btn btn-del">🗑️ Xóa hết</button>
+            </div>`
+        : `<p class="modal-owned muted">Chưa có trong bộ sưu tập</p>
             <div class="card-actions">
-                <button data-action="inc" data-id="${cardId}" class="btn-add">
-                    ➕ Thêm vào bộ sưu tập
-                </button>
-            </div>
-        `;
-    }
+                <button data-action="inc" data-id="${safeId}" class="btn-add">＋ Thêm vào bộ sưu tập</button>
+            </div>`;
 
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
