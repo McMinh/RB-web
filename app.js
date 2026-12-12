@@ -769,7 +769,7 @@ function populateFilters() {
     
     // Fill dropdown Set (theo thứ tự trong dữ liệu)
     const setSelect = document.getElementById('filter-set');
-    setSelect.innerHTML = '<option value="">Set: tất cả</option>';
+    setSelect.innerHTML = '<option value="">Set</option>';
     sets.forEach(name => {
         const opt = document.createElement('option');
         opt.value = name;
@@ -779,7 +779,7 @@ function populateFilters() {
 
     // Fill dropdown Domain
     const domainSelect = document.getElementById('filter-domain');
-    domainSelect.innerHTML = '<option value="">Domain: tất cả</option>';
+    domainSelect.innerHTML = '<option value="">Domain</option>';
     domainList.forEach(d => {
         const opt = document.createElement('option');
         opt.value = d;
@@ -789,7 +789,7 @@ function populateFilters() {
     
     // Fill dropdown Rarity
     const raritySelect = document.getElementById('filter-rarity');
-    raritySelect.innerHTML = '<option value="">Rarity: tất cả</option>';
+    raritySelect.innerHTML = '<option value="">Rarity</option>';
     rarityList.forEach(r => {
         const opt = document.createElement('option');
         opt.value = r;
