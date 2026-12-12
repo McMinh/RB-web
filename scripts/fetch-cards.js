@@ -154,6 +154,13 @@ function normalizeCard(g) {
     };
 }
 
+// Thẻ không đưa vào danh sách
+function isExcluded(card) {
+    if (card.supertype === 'Token') return true;
+    if (card.type === 'Rune' && card.rarity === 'Common') return true;
+    return false;
+}
+
 function readJson(file, fallback) {
     return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback;
 }
@@ -174,12 +181,12 @@ async function main(htmlFile) {
     const galleryCards = findGalleryCards(extractNextData(html));
     console.log(`✅ Tìm thấy ${galleryCards.length} thẻ trong thư viện\n`);
 
-    // Bỏ thẻ Token (Recruit, Sprite, Gold...): không phải thẻ sưu tầm
+    // Bỏ thẻ không theo dõi: Token (Recruit, Sprite, Gold...) và Rune Common (rune cơ bản)
     const normalized = galleryCards.map(normalizeCard);
-    const nonTokens = normalized.filter(c => c.supertype !== 'Token');
-    console.log(`   Bỏ ${normalized.length - nonTokens.length} thẻ Token`);
+    const kept = normalized.filter(c => !isExcluded(c));
+    console.log(`   Bỏ ${normalized.length - kept.length} thẻ Token và Rune Common`);
 
-    const { cards, renamed } = dedupeCards(nonTokens);
+    const { cards, renamed } = dedupeCards(kept);
     if (renamed) console.log(`   Đổi ${renamed} ID trùng`);
 
     // Không ghi đè nếu số thẻ giảm mạnh (trang lỗi hoặc đổi cấu trúc)
@@ -210,7 +217,7 @@ async function main(htmlFile) {
         .forEach(([set, count]) => console.log(`   ${set}: ${count}`));
 }
 
-module.exports = { extractNextData, findGalleryCards, normalizeCard, parsePublicCode };
+module.exports = { extractNextData, findGalleryCards, normalizeCard, parsePublicCode, isExcluded };
 
 if (require.main === module) {
     main(process.argv[2]).catch(err => {
