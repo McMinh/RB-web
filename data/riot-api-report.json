@@ -1,5 +1,20 @@
 {
-  "checkedAt": "2026-12-12T19:05:00.082Z",
-  "attempts": [],
-  "error": "RIOT_API_KEY trống"
+  "checkedAt": "2026-12-12T19:07:44.461Z",
+  "attempts": [
+    {
+      "region": "americas",
+      "status": 401,
+      "body": "{\"status\":{\"message\":\"Unknown apikey\",\"status_code\":401}}"
+    },
+    {
+      "region": "europe",
+      "status": 401,
+      "body": "{\"status\":{\"message\":\"Unknown apikey\",\"status_code\":401}}"
+    },
+    {
+      "region": "asia",
+      "status": 401,
+      "body": "{\"status\":{\"message\":\"Unknown apikey\",\"status_code\":401}}"
+    }
+  ]
 }
