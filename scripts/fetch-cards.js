@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 const { dedupeCards } = require('./dedupe-cards');
+const { buildTotalToSet, printedId } = require('./card-ids');
 
 const API_BASE = 'https://api.riftcodex.com/cards';
 const OUTPUT_PATH = path.join(__dirname, '..', 'data', 'cards.json');
@@ -86,32 +87,11 @@ async function fetchAllCards() {
 // ============================================
 // CHUẨN HÓA DỮ LIỆU
 // ============================================
-function normalizeCard(raw) {
-    // === ID thẻ: giữ dấu * cho thẻ signature ===
-    let id = raw.riftbound_id || raw.id || '';
-    
-    // Bước 1: Tách phần signature (trước dấu *)
-    // "unl-229*-219" → ["unl-229", "-219"]
-    // "unl-121-219"  → ["unl-121-219"]
-    const starParts = id.split('*');
-    const isSignature = starParts.length > 1;  // có dấu * → signature
-    let baseId = starParts[0];                 // "unl-229"
-    let suffix = starParts[1] || '';           // "-219"
-    
-    // Bước 2: Bỏ hậu tố -NNN ở cuối baseId nếu có
-    // "unl-121-219" → "unl-121"
-    // "unl-229"     → "unl-229" (không đổi)
-    const parts = baseId.split('-');
-    if (parts.length >= 3 && /^\d+$/.test(parts[parts.length - 1])) {
-        baseId = parts.slice(0, -1).join('-');
-    }
-    
-    // Bước 3: Uppercase
-    baseId = baseId.toUpperCase();
-    
-    // Bước 4: Nếu là signature → thêm dấu * vào cuối
-    id = isSignature ? `${baseId}*` : baseId;
-    
+function normalizeCard(raw, totalToSet) {
+    // === ID thẻ: mã in trên thẻ (xem scripts/card-ids.js) ===
+    const id = printedId(raw.riftbound_id || raw.id || '', totalToSet);
+    const isSignature = id.includes('*');
+
     // === Domain ===
     let domain = raw.classification?.domain || [];
     if (!Array.isArray(domain)) domain = [domain];
@@ -159,7 +139,8 @@ function normalizeCard(raw) {
         
         // Chuẩn hóa
         console.log('🔀 Đang chuẩn hóa dữ liệu...');
-        const normalized = rawCards.map(normalizeCard);
+        const totalToSet = buildTotalToSet(rawCards);
+        const normalized = rawCards.map(raw => normalizeCard(raw, totalToSet));
 
         // Đảm bảo ID không trùng
         const { cards, dropped, renamed } = dedupeCards(normalized);
