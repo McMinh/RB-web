@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const KEY = process.env.RIOT_API_KEY;
+const KEY = (process.env.RIOT_API_KEY || '').trim().replace(/^["']|["']$/g, '');
 const DATA = path.join(__dirname, '..', 'data');
 const SUPP = path.join(DATA, 'cards-supplement.json');
 const REPORT = path.join(DATA, 'riot-api-report.json');
@@ -18,6 +18,9 @@ async function main() {
         report.error = 'RIOT_API_KEY trống';
         return finish(report);
     }
+
+    // Chỉ ghi dạng khóa (không ghi khóa) để dò lỗi
+    report.keyShape = { startsWithRGAPI: KEY.startsWith('RGAPI-'), length: KEY.length };
 
     let data = null;
     for (const region of REGIONS) {
