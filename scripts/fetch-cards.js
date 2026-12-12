@@ -174,7 +174,12 @@ async function main(htmlFile) {
     const galleryCards = findGalleryCards(extractNextData(html));
     console.log(`✅ Tìm thấy ${galleryCards.length} thẻ trong thư viện\n`);
 
-    const { cards, renamed } = dedupeCards(galleryCards.map(normalizeCard));
+    // Bỏ thẻ Token (Recruit, Sprite, Gold...): không phải thẻ sưu tầm
+    const normalized = galleryCards.map(normalizeCard);
+    const nonTokens = normalized.filter(c => c.supertype !== 'Token');
+    console.log(`   Bỏ ${normalized.length - nonTokens.length} thẻ Token`);
+
+    const { cards, renamed } = dedupeCards(nonTokens);
     if (renamed) console.log(`   Đổi ${renamed} ID trùng`);
 
     // Không ghi đè nếu số thẻ giảm mạnh (trang lỗi hoặc đổi cấu trúc)
