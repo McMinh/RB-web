@@ -1,0 +1,42 @@
+# Tự động tải lại dữ liệu thẻ từ Riftcodex mỗi tuần.
+# Khi Riftcodex thêm set mới (vd: Radiance), thẻ mới sẽ tự vào data/cards.json.
+# Có thể chạy tay: tab Actions → "Cập nhật dữ liệu thẻ" → Run workflow.
+name: Cập nhật dữ liệu thẻ
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'   # 2:00 UTC thứ Hai hằng tuần (9:00 sáng giờ Việt Nam)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cards
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Tải dữ liệu thẻ từ Riftcodex
+        run: node scripts/fetch-cards.js
+
+      - name: Commit nếu dữ liệu thay đổi
+        run: |
+          if git diff --quiet -- data/cards.json; then
+            echo "Không có thay đổi."
+            exit 0
+          fi
+          count=$(node -e "console.log(require('./data/cards.json').length)")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898499+github-actions[bot]@users.noreply.github.com"
+          git add data/cards.json
+          git commit -m "Cập nhật dữ liệu thẻ từ Riftcodex ($count thẻ)"
+          git push
