@@ -1,5 +1,5 @@
 {
-  "_note": "Bổ sung loại thẻ (type) và domain cho thẻ mà dữ liệu Riot để trống. Chỉ điền vào ô trống: khi Riot có dữ liệu thì dữ liệu Riot được dùng.",
+  "_note": "Bổ sung loại thẻ (type) và domain cho thẻ mà dữ liệu Riot để trống. Chỉ điền vào ô trống: khi Riot có dữ liệu thì dữ liệu Riot được dùng. Thẻ có \"force\": true thì luôn ghi đè dữ liệu Riot (dùng khi Riot ghi sai).",
   "RAD-006": { "type": "Spell", "domain": "Fury" },
   "RAD-009": { "type": "Unit", "domain": "Fury" },
   "RAD-022": { "type": "Gear", "domain": "Fury" },
@@ -12,5 +12,6 @@
   "RAD-121": { "type": "Spell", "domain": "Order" },
   "RAD-123": { "type": "Gear", "domain": "Order" },
   "RAD-127": { "type": "Spell", "domain": "Order" },
+  "RAD-120": { "type": "Unit", "force": true },
   "RAD-134": { "type": "Spell", "domain": "Order" }
 }
