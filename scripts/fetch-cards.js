@@ -18,7 +18,7 @@ const GALLERY_URL = 'https://playriftbound.com/en-us/card-gallery/';
 const DATA_DIR = path.join(__dirname, '..', 'data');
 const OUTPUT_PATH = path.join(DATA_DIR, 'cards.json');
 const OVERRIDES_PATH = path.join(DATA_DIR, 'card-overrides.json');
-// Thẻ có thật nhưng thư viện chính thức chưa có (Rune Showcase của VEN, UNL; ảnh lấy từ RiftAtlas).
+// Thẻ có thật nhưng thư viện chính thức chưa có (Rune Showcase của VEN, UNL, SFD; ảnh từ RiftAtlas và Face to Face Games).
 // Được gộp vào sau dữ liệu chính thức; thẻ nào thư viện đã có thì dùng bản chính thức.
 const SUPPLEMENT_PATH = path.join(DATA_DIR, 'cards-supplement.json');
 
