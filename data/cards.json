@@ -16057,7 +16057,7 @@
   {
     "id": "RAD-120",
     "name": "Meticulous Restorationist",
-    "type": "Gear",
+    "type": "Unit",
     "supertype": "",
     "domain": "Order",
     "rarity": "Common",

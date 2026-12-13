@@ -162,15 +162,17 @@ function isExcluded(card) {
     return false;
 }
 
-// Điền các ô Riot để trống (type, domain...) bằng data/card-overrides.json.
-// Chỉ điền ô trống, nên khi Riot bổ sung dữ liệu thì dữ liệu Riot được dùng.
+// Sửa dữ liệu Riot bằng data/card-overrides.json.
+// Mặc định chỉ điền ô trống, nên khi Riot bổ sung dữ liệu thì dữ liệu Riot được dùng.
+// Thẻ có "force": true thì luôn ghi đè (dùng khi Riot ghi sai).
 function applyOverrides(cards, overrides) {
     let filled = 0;
     cards.forEach(card => {
         const o = overrides[card.id];
         if (!o) return;
         Object.entries(o).forEach(([key, value]) => {
-            if (!card[key]) { card[key] = value; filled++; }
+            if (key === 'force') return;
+            if ((o.force || !card[key]) && card[key] !== value) { card[key] = value; filled++; }
         });
     });
     return filled;
@@ -205,7 +207,7 @@ async function main(htmlFile) {
     if (renamed) console.log(`   Đổi ${renamed} ID trùng`);
 
     const filled = applyOverrides(cards, readJson(OVERRIDES_PATH, {}));
-    if (filled) console.log(`   Điền ${filled} ô trống từ card-overrides.json`);
+    if (filled) console.log(`   Sửa ${filled} ô theo card-overrides.json`);
 
     // Không ghi đè nếu số thẻ giảm mạnh (trang lỗi hoặc đổi cấu trúc)
     const old = readJson(OUTPUT_PATH, []);
