@@ -1,4 +1,3 @@
-// scripts/fetch-banlist.js
 // Tải danh sách thẻ bị cấm (ban list) từ Rules Hub chính thức của Riot:
 //   https://playriftbound.com/en-us/rules-hub/
 // rồi ghi ra data/banned.json.

@@ -14,7 +14,7 @@
 //  - Mọi thẻ phải thuộc domain của Legend (thẻ Colorless/không domain dùng được cho mọi deck).
 //  - Rune Deck đúng 12 rune, chỉ thuộc domain của Legend.
 //  - 3 Battlefield khác tên nhau.
-//  - Danh sách cấm (ban list): CHƯA kiểm tra.
+//  - Không được dùng thẻ trong danh sách cấm (data/banned.json).
 // ============================================
 
 const DECKS_KEY = 'riftbound_decks';
@@ -162,7 +162,6 @@ function setupDeckEvents() {
         renderDeck();
     });
 
-    // Nhập / xuất danh sách dạng text
     $('deck-export-text').addEventListener('click', () => {
         const deck = currentDeck();
         if (!deck) return;
@@ -214,7 +213,6 @@ function setupDeckEvents() {
     document.querySelectorAll('.deck-seg-btn').forEach(b =>
         b.addEventListener('click', () => showDeckPane(b.dataset.pane)));
 
-    // Tìm thẻ để thêm vào deck
     const newSearch = () => { deckSearchLimit = DECK_PAGE; renderDeckSearch(); };
     $('deck-search').addEventListener('input', newSearch);
     $('deck-filter-type').addEventListener('change', newSearch);
@@ -423,11 +421,9 @@ function validateDeck(deck) {
     const doms = cardDomains(legend);
     const champTag = legendChampionTag(legend);
 
-    // Legend
     if (!legend) out.push({ level: 'error', text: 'Chưa chọn Legend.' });
     else out.push({ level: 'ok', text: `Legend: ${legend.name} (${doms.join(' + ')})` });
 
-    // Chosen Champion
     if (!champ) {
         out.push({ level: 'error', text: `Chưa chọn Chosen Champion${champTag ? ` (unit Champion ${champTag})` : ''}.` });
     } else if (!isChampionUnit(champ)) {
@@ -438,13 +434,11 @@ function validateDeck(deck) {
         out.push({ level: 'ok', text: `Chosen Champion: ${champ.name}` });
     }
 
-    // Main Deck 40 thẻ
     const total = mainTotal(deck);
     if (total < MAIN_SIZE) out.push({ level: 'error', text: `Main Deck có ${total}/${MAIN_SIZE} thẻ, cần thêm ${MAIN_SIZE - total}.` });
     else if (total > MAIN_SIZE) out.push({ level: 'warn', text: `Main Deck có ${total} thẻ. Luật gốc cho phép trên 40, nhưng giải đấu yêu cầu đúng 40.` });
     else out.push({ level: 'ok', text: `Main Deck đủ ${MAIN_SIZE} thẻ.` });
 
-    // Giới hạn bản theo tên (Main Deck + Champion)
     const byName = {};
     const mainIds = Object.entries(deck.main);
     if (deck.champion) mainIds.push([deck.champion, 1]);
@@ -461,7 +455,6 @@ function validateDeck(deck) {
         if (v.n > limit) out.push({ level: 'error', text: `${name}: ${v.n} bản, tối đa ${limit}${v.unique ? ' (Unique)' : ''}.` });
     }
 
-    // Signature
     let sig = 0;
     mainIds.forEach(([id, n]) => {
         const c = cardMap[id];
@@ -473,7 +466,6 @@ function validateDeck(deck) {
     });
     if (sig > MAX_SIGNATURE) out.push({ level: 'error', text: `Có ${sig} thẻ Signature, tối đa ${MAX_SIGNATURE}.` });
 
-    // Domain
     if (legend) {
         const wrong = [];
         mainIds.forEach(([id]) => {
@@ -487,14 +479,12 @@ function validateDeck(deck) {
     const wrongType = mainIds.map(([id]) => cardMap[id]).filter(c => c && !MAIN_TYPES.includes(c.type));
     if (wrongType.length) out.push({ level: 'error', text: `Main Deck chỉ gồm Unit, Spell, Gear: ${wrongType.map(c => c.name).join(', ')}.` });
 
-    // Rune Deck
     const runes = runeTotal(deck);
     const badRunes = Object.keys(deck.runes).filter(d => deck.runes[d] > 0 && legend && !doms.includes(d));
     if (badRunes.length) out.push({ level: 'error', text: `Rune ngoài domain của Legend: ${badRunes.join(', ')}.` });
     if (runes !== RUNE_SIZE) out.push({ level: 'error', text: `Rune Deck có ${runes}/${RUNE_SIZE} rune.` });
     else if (!badRunes.length) out.push({ level: 'ok', text: `Rune Deck đủ ${RUNE_SIZE} rune.` });
 
-    // Battlefield
     const bfNames = deck.battlefields.map(id => baseName(cardMap[id]));
     const bfUnique = new Set(bfNames);
     if (bfUnique.size !== bfNames.length) out.push({ level: 'error', text: 'Các Battlefield phải khác tên nhau.' });
@@ -609,7 +599,6 @@ function renderDeckList(deck) {
             ${body || `<p class="deck-hint">${hint}</p>`}
         </section>`;
 
-    // Kiểm tra luật
     const results = validateDeck(deck);
     const errors = results.filter(r => r.level === 'error').length;
     checks.innerHTML = `
@@ -620,18 +609,15 @@ function renderDeckList(deck) {
 
     const parts = [];
 
-    // Legend
     parts.push(section('👑 Legend', deck.legend ? '1/1' : '0/1',
         legend ? deckRowHTML(legend, deck.legend, 1, owned, need, removeBtn('remove-legend', deck.legend)) : '',
         'Tìm và thêm một thẻ Legend. Legend quyết định domain của deck.'));
 
-    // Chosen Champion
     const champ = cardMap[deck.champion];
     parts.push(section('⭐ Chosen Champion', deck.champion ? '1/1' : '0/1',
         champ ? deckRowHTML(champ, deck.champion, 1, owned, need, removeBtn('remove-champion', deck.champion)) : '',
         champTag ? `Bấm ⭐ ở một unit ${escapeHTML(champTag)} khi thêm thẻ.` : 'Chọn Legend trước, rồi bấm ⭐ ở unit Champion tương ứng.'));
 
-    // Main Deck theo loại
     const mainEntries = Object.entries(deck.main).filter(([, n]) => n > 0);
     const sortCards = (a, b) => (cardMap[a[0]]?.energy ?? 99) - (cardMap[b[0]]?.energy ?? 99) || baseName(cardMap[a[0]]).localeCompare(baseName(cardMap[b[0]]));
     const groups = {};
@@ -652,7 +638,6 @@ function renderDeckList(deck) {
     parts.push(section('🃏 Main Deck', `${mainTotal(deck)}/${MAIN_SIZE}`, mainBody,
         'Thêm Unit, Spell, Gear. Chosen Champion tính là 1 trong 40 thẻ.'));
 
-    // Rune
     const runeDoms = doms.length ? doms : [];
     let runeBody = '';
     if (runeDoms.length) {
@@ -671,12 +656,10 @@ function renderDeckList(deck) {
     parts.push(section('🔷 Rune Deck', `${runeTotal(deck)}/${RUNE_SIZE}`, runeBody,
         'Chọn Legend trước. Rune chỉ được thuộc domain của Legend.'));
 
-    // Battlefield
     const bfBody = deck.battlefields.map(id => deckRowHTML(cardMap[id], id, 1, owned, need, removeBtn('remove-battlefield', id))).join('');
     parts.push(section('🏞️ Battlefield', `${deck.battlefields.length}/${BATTLEFIELD_COUNT}`, bfBody,
         `Thêm ${BATTLEFIELD_COUNT} Battlefield khác tên nhau.`));
 
-    // Thẻ còn thiếu
     const miss = missingList(deck);
     if (miss.length) {
         const n = miss.reduce((a, x) => a + x.missing, 0);

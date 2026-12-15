@@ -1,4 +1,3 @@
-// scripts/dedupe-cards.js
 // Đảm bảo mỗi thẻ trong data/cards.json có một ID duy nhất.
 //
 // Dùng trong fetch-cards.js, hoặc chạy riêng để sửa file hiện có:
@@ -43,7 +42,6 @@ function dedupeCards(cards) {
         rest.slice(1).forEach((c, i) => { c.id = `${base}-v${i + 2}`; renamed++; });
     }
 
-    // Kiểm tra lần cuối
     const ids = new Set();
     for (const card of kept) {
         if (ids.has(card.id)) throw new Error(`ID vẫn bị trùng: ${card.id}`);
