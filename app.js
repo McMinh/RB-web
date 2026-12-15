@@ -1,13 +1,9 @@
-// ============================================
-// RIFTBOUND COLLECTION MANAGER
-// ============================================
-
 const STORAGE_KEY = 'riftbound_collection';            // id -> số lượng bản thường
 const FOIL_KEY = 'riftbound_collection_foil';           // id -> số lượng bản foil (chỉ Common/Uncommon)
 const FOIL_RARITIES = ['Common', 'Uncommon'];
 // Set không có bản foil (theo mã đầu ID). Thêm mã vào đây nếu có set khác như vậy.
 const NO_FOIL_SETS = ['OGS'];   // OGS = Proving Grounds
-let cardDatabase = [];  // Toàn bộ database thẻ
+let cardDatabase = [];
 let cardMap = {};       // id -> card object
 let idMigration = {};   // ID cũ -> ID mới (mã in trên thẻ)
 let cardIdLower = {};   // id viết thường -> id, để nhập không phân biệt hoa/thường
@@ -228,7 +224,6 @@ function setupTabs() {
 // EVENT LISTENERS
 // ============================================
 function setupEventListeners() {
-    // Collection
     document.getElementById('filter-collection').addEventListener('input', renderCollection);
     document.getElementById('sort-collection').addEventListener('change', renderCollection);
     document.getElementById('export-json').addEventListener('click', exportJSON);
@@ -258,7 +253,6 @@ function setupEventListeners() {
         renderSearchResults();
     });
 
-    // Import
     document.getElementById('import-btn').addEventListener('click', handleImport);
     document.getElementById('manual-add').addEventListener('click', handleManualAdd);
     document.getElementById('download-template').addEventListener('click', downloadTemplate);
@@ -281,7 +275,6 @@ function renderCollection() {
 
     let entries = owned;
 
-    // Filter
     if (filter) {
         entries = entries.filter(e =>
             e.id.toLowerCase().includes(filter) ||
@@ -289,7 +282,6 @@ function renderCollection() {
         );
     }
 
-    // Sort
     entries.sort((a, b) => {
         if (sortBy === 'quantity') return b.qty - a.qty;
         if (sortBy === 'domain') {
@@ -307,7 +299,6 @@ function renderCollection() {
         return na.localeCompare(nb);
     });
 
-    // Stats
     const totalQty = entries.reduce((s, e) => s + e.qty, 0);
     const foilQty = entries.reduce((s, e) => s + e.foil, 0);
     const uniqueCount = entries.length;
@@ -326,7 +317,6 @@ function renderCollection() {
         </div>` : ''}
     `;
 
-    // Render
     if (entries.length === 0) {
         container.innerHTML = filter
             ? `<div class="empty">Không có thẻ nào khớp “${escapeHTML(filter)}”.</div>`
@@ -361,7 +351,6 @@ function cardHTML(card, id, reg, foil) {
     if (rarity) tags.push(`<span class="tag rarity-${rarity}">${rarity}</span>`);
     if (type) tags.push(`<span class="tag">${escapeHTML(type)}</span>`);
 
-    // Ảnh hoặc placeholder
     const imageHTML = image
         ? `<img src="${escapeHTML(image)}" 
                 alt="${escapeHTML(name)}" 
@@ -534,7 +523,6 @@ function renderSearchResults() {
     const countEl = document.getElementById('search-count');
     const moreBtn = document.getElementById('load-more');
 
-    // Lấy bộ sưu tập để check số lượng thực tế
     const collection = loadCollection();
     const foilColl = loadFoil();
 
@@ -581,7 +569,6 @@ function handleImport() {
 
     reader.onload = (e) => {
         let text = e.target.result;
-        // Bỏ BOM
         if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
 
         const lines = text.split(/\r?\n/).filter(l => l.trim());
@@ -596,7 +583,6 @@ function handleImport() {
             line = line.trim();
             if (!line || line.startsWith('#')) return;
 
-            // Bỏ header
             if (idx === 0) {
                 const header = parseCSVLine(line).map(h => h.trim().toLowerCase());
                 if (['card_id', 'id', 'cardid', 'mã thẻ'].includes(header[0])) {
@@ -826,11 +812,9 @@ function populateFilters() {
         if (card.set && !sets.includes(card.set)) sets.push(card.set);
     });
     
-    // Sắp xếp
     const domainList = [...domains].sort();
     const rarityList = [...rarities].sort();
     
-    // Fill dropdown Set (theo thứ tự trong dữ liệu)
     const setSelect = document.getElementById('filter-set');
     setSelect.innerHTML = '<option value="">Set</option>';
     sets.forEach(name => {
@@ -840,7 +824,6 @@ function populateFilters() {
         setSelect.appendChild(opt);
     });
 
-    // Fill dropdown Domain
     const domainSelect = document.getElementById('filter-domain');
     domainSelect.innerHTML = '<option value="">Domain</option>';
     domainList.forEach(d => {
@@ -850,7 +833,6 @@ function populateFilters() {
         domainSelect.appendChild(opt);
     });
     
-    // Fill dropdown Rarity
     const raritySelect = document.getElementById('filter-rarity');
     raritySelect.innerHTML = '<option value="">Rarity</option>';
     rarityList.forEach(r => {
@@ -900,7 +882,6 @@ function openImageModal(cardId) {
     title.textContent = card.name;
     idEl.textContent = card.id;
 
-    // Tags
     const tags = [];
     const ban = banTagHTML(card.id);
     if (ban) tags.push(ban);
@@ -914,7 +895,6 @@ function openImageModal(cardId) {
     if (card.set) tags.push(`<span class="tag">${escapeHTML(card.set)}</span>`);
     tagsEl.innerHTML = tags.join('');
 
-    // Nút hành động trong modal
     const reg = loadCollection()[cardId] || 0;
     const foil = loadFoil()[cardId] || 0;
     const qty = reg + foil;
@@ -937,15 +917,12 @@ function setupModal() {
     const modal = document.getElementById('image-modal');
     const closeBtn = modal.querySelector('.modal-close');
 
-    // Click nút X
     closeBtn.addEventListener('click', closeImageModal);
 
-    // Click background
     modal.addEventListener('click', (e) => {
         if (e.target === modal) closeImageModal();
     });
 
-    // ESC
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeImageModal();
     });
@@ -958,7 +935,6 @@ function setupModal() {
 // nếu không mỗi lần bấm sẽ bị xử lý nhiều lần.
 // ============================================
 document.addEventListener('click', function(e) {
-    // Xử lý nút thêm/bớt/xóa
     const btn = e.target.closest('[data-action]');
     if (btn) {
         e.preventDefault();
@@ -979,7 +955,6 @@ document.addEventListener('click', function(e) {
         return;
     }
     
-    // Xử lý click ảnh mở modal
     const img = e.target.closest('.card-thumb');
     if (img && img.dataset.cardId) {
         e.stopPropagation();

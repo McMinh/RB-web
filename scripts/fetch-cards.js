@@ -1,4 +1,3 @@
-// scripts/fetch-cards.js
 // Tải toàn bộ thẻ từ thư viện thẻ chính thức của Riot:
 //   https://playriftbound.com/en-us/card-gallery/
 //
